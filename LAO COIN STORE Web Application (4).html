@@ -1,0 +1,3661 @@
+<!DOCTYPE html>
+<html lang="lo" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0F" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LAO COIN STORE" />
+  <title>LAO COIN STORE | ຮ້ານຈຳໜ່າຍ TikTok Coins ອອນລາຍ</title>
+
+  <!-- Dynamic PWA Manifest Link -->
+  <link rel="manifest" id="pwaManifestLink" />
+
+  <!-- Google Fonts: Noto Sans Lao & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Lao"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Noto Sans Lao"', 'sans-serif'],
+          },
+          colors: {
+            matte: {
+              950: '#0B0B0F',
+              900: '#121218',
+              850: '#181820',
+              800: '#20202B',
+              700: '#2C2C3A',
+            },
+            pinkaccent: {
+              400: '#FF6BA0',
+              500: '#FF2D78',
+              600: '#E11D64',
+            }
+          },
+          boxShadow: {
+            'pixel': '0 10px 30px -10px rgba(0, 0, 0, 0.45)',
+            'pink-glow': '0 8px 24px -4px rgba(255, 45, 120, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #F5F5F8;
+      --bg-surface: rgba(255, 255, 255, 0.86);
+      --bg-card: #FFFFFF;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --text-primary: #111118;
+      --text-secondary: #5A5A6E;
+    }
+
+    html.dark {
+      --bg-base: #0B0B0F;
+      --bg-surface: rgba(24, 24, 32, 0.78);
+      --bg-card: #15151D;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #F4F4F8;
+      --text-secondary: #9898AD;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Noto Sans Lao', 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Lightweight Liquid Glass (GPU-friendly for Android & iPhone) */
+    .liquid-glass {
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pixel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.5rem;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pixel-card:hover {
+      border-color: rgba(255, 45, 120, 0.42);
+    }
+
+    .btn-press {
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-press:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .ambient-spot {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 45, 120, 0.14) 0%, rgba(255, 45, 120, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(152, 152, 173, 0.3);
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pinkaccent-500 selection:text-white">
+  <!-- Subtle Ambient Light -->
+  <div class="ambient-spot -top-24 -right-24"></div>
+  <div class="ambient-spot bottom-10 -left-28"></div>
+
+  <!-- Offline Status Banner -->
+  <div id="offlineBanner" class="hidden sticky top-0 z-50 bg-amber-500 text-matte-950 px-4 py-2.5 text-center text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-md">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="2" y1="2" x2="22" y2="22"></line>
+      <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
+      <path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path>
+      <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
+      <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path>
+      <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
+      <line x1="12" y1="20" x2="12.01" y2="20"></line>
+    </svg>
+    <span>ທ່ານກຳລັງໃຊ້ງານແບບອອບລາຍ (Offline) — ສາມາດເບິ່ງລາຍການສິນຄ້າທີ່ໂຫຼດໄວ້ແລ້ວໄດ້, ແຕ່ການສັ່ງຊື້ ແລະ ຊຳລະເງິນຕ້ອງເຊື່ອມຕໍ່ອິນເຕີເນັດ</span>
+  </div>
+
+  <!-- Firebase Config Setup Banner (Only visible if apiKey is missing) -->
+  <div id="configWarningBanner" class="hidden bg-pinkaccent-500/15 border-b border-pinkaccent-500/30 px-4 py-3 text-xs sm:text-sm">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-pinkaccent-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>ຍັງບໍ່ໄດ້ລະບຸຄ່າ <strong class="font-mono">apiKey</strong> ຂອງໂປຣເຈັກ <strong class="font-mono">my-money-6e7b9</strong> — ກະລຸນາຕັ້ງຄ່າເພື່ອເປີດໃຊ້ງານລະບົບຈິງ</span>
+      </div>
+      <button onclick="openConfigModal()" class="btn-press px-4 py-2 rounded-full bg-pinkaccent-500 text-white font-semibold text-xs shrink-0 shadow-pink-glow">
+        ຕັ້ງຄ່າການເຊື່ອມຕໍ່ Firebase
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 liquid-glass">
+    <div class="max-w-5xl mx-auto px-4 h-16 sm:h-18 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="switchView('store')" class="btn-press flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pinkaccent-500 to-pinkaccent-600 flex items-center justify-center text-white shadow-pink-glow shrink-0">
+          <!-- Custom SVG Coin + Pixel Mark -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0"></path>
+            <line x1="12" y1="6" x2="12" y2="7"></line>
+            <line x1="12" y1="17" x2="12" y2="18"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight block leading-none">
+            LAO COIN <span class="text-pinkaccent-500">STORE</span>
+          </span>
+          <span class="text-[11px] text-[var(--text-secondary)] block mt-0.5">ບໍລິການເຕີມ TikTok Coins</span>
+        </div>
+      </button>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Install PWA Button -->
+        <button id="installPwaBtn" onclick="triggerInstallPWA()" class="btn-press hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-matte-800/10 dark:bg-white/10 hover:bg-pinkaccent-500/15 hover:text-pinkaccent-500">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>ຕິດຕັ້ງແອັບ</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" aria-label="ປ່ຽນໂໝດສີ" class="btn-press w-10 h-10 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/10 hover:bg-pinkaccent-500/15 text-[var(--text-primary)]">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Auth Section -->
+        <div id="headerAuthArea">
+          <button onclick="handleGoogleLogin()" class="btn-press flex items-center gap-2 px-4 py-2.5 rounded-full bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs sm:text-sm font-semibold shadow-pink-glow">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+            </svg>
+            <span>ເຂົ້າສູ່ລະບົບ Google</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Pills Bar -->
+    <nav class="border-t border-black/5 dark:border-white/5 px-4 py-2 overflow-x-auto">
+      <div class="max-w-5xl mx-auto flex items-center gap-2 min-w-max">
+        <button data-nav="store" onclick="switchView('store')" class="nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-pinkaccent-500 text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path>
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path>
+            <path d="M2 7h20"></path>
+          </svg>
+          <span>ໜ້າຫຼັກ &amp; ແພັກເກັດ</span>
+        </button>
+
+        <button data-nav="orders" onclick="switchView('orders')" class="nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-black/5 dark:bg-white/5 text-[var(--text-secondary)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>ປະຫວັດ ແລະ ຕິດຕາມຄຳສັ່ງຊື້</span>
+          <span id="orderBadgeCount" class="hidden ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-pinkaccent-500 text-white">0</span>
+        </button>
+
+        <button data-nav="terms" onclick="switchView('terms')" class="nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-black/5 dark:bg-white/5 text-[var(--text-secondary)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>ເງື່ອນໄຂການໃຫ້ບໍລິການ</span>
+        </button>
+
+        <button data-nav="contact" onclick="switchView('contact')" class="nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-black/5 dark:bg-white/5 text-[var(--text-secondary)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>ຕິດຕໍ່ຮ້ານຄ້າ</span>
+        </button>
+
+        <!-- Staff/Owner Management Nav Pill (Hidden for regular customers) -->
+        <button id="adminNavPill" data-nav="admin" onclick="switchView('admin')" class="nav-pill btn-press hidden px-4 py-2 rounded-full text-xs sm:text-sm font-semibold items-center gap-1.5 bg-black/5 dark:bg-white/5 text-pinkaccent-500 border border-pinkaccent-500/30">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>ຈັດການຮ້ານຄ້າ</span>
+          <span id="adminPendingBadge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-matte-950 font-extrabold">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: STOREFRONT ==================== -->
+    <section id="view-store" class="space-y-8 animate-in">
+
+      <!-- Temporary Store Closure Alert Banner (When store is closed by Owner) -->
+      <div id="storeClosedBanner" class="hidden pixel-card p-5 bg-rose-500/10 border-rose-500/30 flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-2xl bg-rose-500/20 text-rose-500 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-sm sm:text-base font-extrabold text-rose-500">ຮ້ານປິດໃຫ້ບໍລິການຊົ່ວຄາວ</h3>
+          <p id="storeClosedMessage" class="text-xs sm:text-sm text-[var(--text-secondary)]">
+            ຂະນະນີ້ຮ້ານກຳລັງປິດປັບປຸງລະບົບຊົ່ວຄາວ ຍັງບໍ່ສາມາດສ້າງຄຳສັ່ງຊື້ໃໝ່ໄດ້ໃນເວລານີ້ ກະລຸນາກັບມາໃໝ່ພາຍຫຼັງ.
+          </p>
+        </div>
+      </div>
+
+      <!-- Hero Service Banner -->
+      <div class="pixel-card p-6 sm:p-8 relative overflow-hidden bg-gradient-to-br from-matte-900 via-matte-850 to-matte-950 text-white border-white/10">
+        <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-pinkaccent-500/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs font-semibold">
+              <span id="storeStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="storeStatusText">ສະຖານະຮ້ານ: ພ້ອມໃຫ້ບໍລິການ</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              ເຕີມ <span class="text-pinkaccent-400">TikTok Coins</span> ສະດວກ ວ່ອງໄວ ຈ່າຍເປັນເງິນກີບ (LAK)
+            </h1>
+
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+              ເລືອກແພັກເກັດຫຼຽນທີ່ຕ້ອງການ ໃຊ້ພຽງ TikTok Username ຫຼື User ID ໃນການຈັດສົ່ງ <strong>ບໍ່ຕ້ອງໃຊ້ລະຫັດຜ່ານ TikTok</strong> ປອດໄພ 100% ພ້ອມລະບົບຕິດຕາມສະຖານະແບບສົດ.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="#packagesSection" class="btn-press px-6 py-3.5 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white font-bold text-sm shadow-pink-glow inline-flex items-center gap-2">
+                <span>ເລືອກແພັກເກັດຫຼຽນ</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+              <button onclick="switchView('orders')" class="btn-press px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm inline-flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>ກວດສອບຄຳສັ່ງຊື້</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Trust Highlights Card -->
+          <div class="grid grid-cols-2 sm:grid-cols-1 gap-3 shrink-0 md:w-64">
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-pinkaccent-500/20 text-pinkaccent-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">ບໍ່ຂໍລະຫັດຜ່ານ</p>
+                <p class="text-[11px] text-gray-400">ໃຊ້ສະເພາະ Username</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white">ກວດສອບສະລິບຈິງ</p>
+                <p class="text-[11px] text-gray-400">ໂອນເຂົ້າບັນຊີເຈົ້າຂອງຮ້ານ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Packages Section -->
+      <div id="packagesSection" class="space-y-4 scroll-mt-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">ລາຍການແພັກເກັດ TikTok Coins</h2>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+              ລາຄາສະແດງເປັນສະກຸນເງິນກີບ (LAK) — ອັບເດດລາຄາລ່າສຸດຈາກລະບົບຮ້ານຄ້າໂດຍກົງ
+            </p>
+          </div>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full bg-pinkaccent-500/10 text-pinkaccent-500 self-start sm:self-auto">
+            ສະກຸນເງິນ: LAK (ກີບລາວ)
+          </span>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          <!-- Dynamically rendered active products -->
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-[var(--text-secondary)] bg-black/5 dark:bg-white/5 p-3.5 rounded-2xl">
+          * ໝາຍເຫດ: ລາຄາຂາຍແມ່ນລາຄາທີ່ຮ້ານກຳນົດຕາມອັດຕາແລກປ່ຽນ ແລະ ຊ່ອງທາງຈັດສົ່ງໃນແຕ່ລະຊ່ວງເວລາ ອາດມີການປັບປ່ຽນໂດຍບໍ່ຕ້ອງແຈ້ງລ່ວງໜ້າ.
+        </p>
+      </div>
+
+      <!-- How to Order Steps -->
+      <div class="pixel-card p-6 sm:p-7 space-y-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">ຂັ້ນຕອນການສັ່ງຊື້</h2>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)]">ສັ່ງຊື້ງ່າຍໆ ພາຍໃນ 4 ຂັ້ນຕອນ</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/5 space-y-2">
+            <div class="w-8 h-8 rounded-full bg-pinkaccent-500 text-white font-display font-bold text-sm flex items-center justify-center">1</div>
+            <h3 class="font-bold text-sm">ເລືອກແພັກເກັດຫຼຽນ</h3>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">ກົດເລືອກຈຳນວນ TikTok Coins ທີ່ຕ້ອງການ ແລະ ເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Google</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/5 space-y-2">
+            <div class="w-8 h-8 rounded-full bg-pinkaccent-500 text-white font-display font-bold text-sm flex items-center justify-center">2</div>
+            <h3 class="font-bold text-sm">ປ້ອນ TikTok Username</h3>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">ລະບຸ TikTok Username ຫຼື User ID ແລະ ເບີໂທຕິດຕໍ່ກັບ (ບໍ່ຕ້ອງປ້ອນລະຫັດຜ່ານ)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/5 space-y-2">
+            <div class="w-8 h-8 rounded-full bg-pinkaccent-500 text-white font-display font-bold text-sm flex items-center justify-center">3</div>
+            <h3 class="font-bold text-sm">ໂອນເງິນ &amp; ແນບສະລິບ</h3>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">ໂອນເງິນຕາມຍອດ LAK ໄປຍັງບັນຊີຂອງຮ້ານ ແລ້ວອັບໂຫຼດຮູບສະລິບການໂອນເງິນ</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/5 space-y-2">
+            <div class="w-8 h-8 rounded-full bg-pinkaccent-500 text-white font-display font-bold text-sm flex items-center justify-center">4</div>
+            <h3 class="font-bold text-sm">ລໍຖ້າກວດສອບ &amp; ຮັບຫຼຽນ</h3>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed">ຜູ້ດູແລລະບົບກວດສອບຍອດເງິນ ແລະ ດຳເນີນການເຕີມຫຼຽນເຂົ້າບັນຊີ TikTok ຂອງທ່ານ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- General Payment Info Preview -->
+      <div class="pixel-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-pinkaccent-500">ຊ່ອງທາງການຊຳລະເງິນ</span>
+          <h3 class="text-base sm:text-lg font-extrabold">ໂອນຜ່ານບັນຊີທະນາຄານ (ສະກຸນເງິນ LAK)</h3>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+            ຊື່ບັນຊີ: <strong class="text-[var(--text-primary)]" id="previewBankName">ALEX XAYYASENG MR</strong> |
+            ເລກບັນຊີ: <strong class="font-mono text-[var(--text-primary)]" id="previewBankNumber">0451251538943</strong>
+          </p>
+        </div>
+        <button onclick="copyBankNumber()" class="btn-press px-4 py-3 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-pinkaccent-500 hover:text-white text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>ຄັດລອກເລກບັນຊີ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ORDER HISTORY & TRACKING ==================== -->
+    <section id="view-orders" class="hidden space-y-6 animate-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold">ປະຫວັດ ແລະ ຕິດຕາມຄຳສັ່ງຊື້</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)]">ກວດສອບສະຖານະການຊຳລະເງິນ, ການເຕີມຫຼຽນ ແລະ ແນບສະລິບເພີ່ມເຕີມ</p>
+        </div>
+        <button id="refreshOrdersBtn" onclick="loadUserOrders()" class="btn-press hidden px-4 py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-semibold items-center gap-2 self-start">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>ໂຫຼດຂໍ້ມູນໃໝ່</span>
+        </button>
+      </div>
+
+      <!-- Login Required Gate for Orders -->
+      <div id="ordersLoginGate" class="pixel-card p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-3xl bg-pinkaccent-500/15 text-pinkaccent-500 mx-auto flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+        </div>
+        <h2 class="text-lg font-extrabold">ກະລຸນາເຂົ້າສູ່ລະບົບດ້ວຍ Google</h2>
+        <p class="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md mx-auto">
+          ທ່ານຕ້ອງເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Google ກ່ອນ ເພື່ອເບິ່ງປະຫວັດການສັ່ງຊື້ ແລະ ຕິດຕາມສະຖານະຄຳສັ່ງຊື້ຂອງທ່ານ
+        </p>
+        <button onclick="handleGoogleLogin()" class="btn-press px-6 py-3.5 rounded-2xl bg-pinkaccent-500 text-white font-bold text-sm shadow-pink-glow inline-flex items-center gap-2">
+          <span>ເຂົ້າສູ່ລະບົບ Google</span>
+        </button>
+      </div>
+
+      <!-- Logged-in Orders List -->
+      <div id="ordersListContainer" class="hidden space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: TERMS OF SERVICE ==================== -->
+    <section id="view-terms" class="hidden space-y-6 animate-in">
+      <div class="pixel-card p-6 sm:p-8 space-y-6">
+        <div class="border-b border-black/5 dark:border-white/5 pb-4">
+          <span class="text-xs font-bold text-pinkaccent-500">ຂໍ້ກຳນົດ ແລະ ນະໂຍບາຍ</span>
+          <h1 class="text-2xl font-extrabold mt-1">ເງື່ອນໄຂການໃຫ້ບໍລິການ LAO COIN STORE</h1>
+        </div>
+
+        <div class="space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+          <div class="p-4 rounded-2xl bg-pinkaccent-500/10 border border-pinkaccent-500/20 text-[var(--text-primary)]">
+            <p class="font-bold text-pinkaccent-500 mb-1">ປະກາດຄວາມເປັນອິດສະຫຼະຂອງບໍລິການ</p>
+            <p class="text-xs sm:text-sm">
+              <strong>LAO COIN STORE</strong> ເປັນຮ້ານຄ້າອອນລາຍໃຫ້ບໍລິການຈັດຫາ ແລະ ເຕີມ TikTok Coins ຜ່ານຊ່ອງທາງທີ່ໄດ້ຮັບອະນຸຍາດ <strong>ບໍ່ແມ່ນເວັບໄຊທາງການຂອງ TikTok</strong> ແລະ ບໍ່ມີການແອບອ້າງເປັນຕົວແທນທາງການຂອງບໍລິສັດ TikTok ແຕ່ຢ່າງໃດ.
+            </p>
+          </div>
+
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-pinkaccent-500/15 text-pinkaccent-500 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong class="text-[var(--text-primary)]">ຄວາມພ້ອມຂອງຊ່ອງທາງຈັດສົ່ງ:</strong> ການເຕີມຫຼຽນຂຶ້ນຢູ່ກັບຄວາມພ້ອມຂອງຊ່ອງທາງຈັດສົ່ງ ແລະ ລະບົບຂອງຜູ້ໃຫ້ບໍລິການໃນຂະນະນັ້ນ.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-pinkaccent-500/15 text-pinkaccent-500 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong class="text-[var(--text-primary)]">ການກວດສອບບັນຊີ TikTok:</strong> ທາງຮ້ານຕ້ອງກວດສອບຄວາມຖືກຕ້ອງ ແລະ ສະຖານະຂອງບັນຊີ TikTok ປາຍທາງກ່ອນດຳເນີນການເຕີມຫຼຽນທຸກຄັ້ງ.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-pinkaccent-500/15 text-pinkaccent-500 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong class="text-[var(--text-primary)]">ຄວາມຮັບຜິດຊອບຂອງລູກຄ້າ:</strong> ລູກຄ້າຕ້ອງກວດສອບ TikTok Username ຫຼື TikTok User ID ໃຫ້ຖືກຕ້ອງກ່ອນຢືນຢັນຄຳສັ່ງຊື້ ຫາກປ້ອນຊື່ບັນຊີຜິດ ແລະ ລະບົບເຕີມສຳເລັດແລ້ວ ຈະບໍ່ສາມາດດຶງຫຼຽນຄືນໄດ້. ທາງຮ້ານບໍ່ມີນະໂຍບາຍຂໍລະຫັດຜ່ານ TikTok ຫຼື ລະຫັດ OTP ຈາກລູກຄ້າເດັດຂາດ.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-pinkaccent-500/15 text-pinkaccent-500 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong class="text-[var(--text-primary)]">ການກວດສອບການຊຳລະເງິນ:</strong> ທຸກຄຳສັ່ງຊື້ຕ້ອງໄດ້ຮັບການກວດສອບຍອດເງິນໂອນຕົວຈິງຈາກຜູ້ດູແລລະບົບກ່ອນເລີ່ມດຳເນີນການ.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-pinkaccent-500/15 text-pinkaccent-500 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span><strong class="text-[var(--text-primary)]">ການຕິດຕໍ່ຊ່ວຍເຫຼືອ:</strong> ຫາກເກີດບັນຫາໃນການສັ່ງຊື້ ຫຼື ການຊຳລະເງິນ ລູກຄ້າສາມາດຕິດຕໍ່ຜູ້ດູແລຮ້ານໄດ້ໂດຍກົງຜ່ານຊ່ອງທາງທີ່ລະບຸໄວ້ໃນໜ້າຕິດຕໍ່.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-pinkaccent-500/15 text-pinkaccent-500 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+              <span><strong class="text-[var(--text-primary)]">ນະໂຍບາຍການຄືນເງິນ:</strong> ການຄືນເງິນຈະດຳເນີນການສະເພາະກໍລະນີທີ່ທາງຮ້ານບໍ່ສາມາດຈັດສົ່ງຫຼຽນໄດ້ຕາມຄຳສັ່ງຊື້ທີ່ຊຳລະເງິນຖືກຕ້ອງແລ້ວເທົ່ານັ້ນ ໂດຍຈະຄືນເງິນຕາມຈຳນວນທີ່ລູກຄ້າໂອນຊຳລະຈິງ.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CONTACT & ABOUT ==================== -->
+    <section id="view-contact" class="hidden space-y-6 animate-in">
+      <div class="pixel-card p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold text-pinkaccent-500">ກ່ຽວກັບພວກເຮົາ &amp; ຕິດຕໍ່</span>
+          <h1 class="text-2xl font-extrabold mt-1">ຊ່ອງທາງຕິດຕໍ່ຮ້ານ LAO COIN STORE</h1>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+            ພັດທະນາ ແລະ ດູແລໂດຍ <strong class="text-[var(--text-primary)]">Alex Xay</strong> — ຕິດຕໍ່ສອບຖາມ ຫຼື ແຈ້ງບັນຫາຄຳສັ່ງຊື້ໄດ້ໂດຍກົງຜ່ານຊ່ອງທາງລຸ່ມນີ້
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- WhatsApp / Phone -->
+          <a href="https://wa.me/8562091415737" target="_blank" rel="noopener noreferrer" class="btn-press p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/5 dark:border-white/10 hover:border-emerald-500/50 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--text-secondary)]">WhatsApp / ເບີໂທລະສັບ</p>
+              <p class="font-display font-bold text-base">+8562091415737</p>
+            </div>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:alex889100@gmail.com" class="btn-press p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/5 dark:border-white/10 hover:border-pinkaccent-500/50 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-pinkaccent-500/15 text-pinkaccent-500 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--text-secondary)]">ອີເມວຕິດຕໍ່</p>
+              <p class="font-display font-bold text-base break-all">alex889100@gmail.com</p>
+            </div>
+          </a>
+
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@alex_xa158?_r=1" target="_blank" rel="noopener noreferrer" class="btn-press p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/5 dark:border-white/10 hover:border-pinkaccent-500/50 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-black/10 dark:bg-white/10 text-[var(--text-primary)] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--text-secondary)]">TikTok ທາງການຂອງຮ້ານ</p>
+              <p class="font-display font-bold text-base">@alex_xa158</p>
+            </div>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/share/18gUargERf/" target="_blank" rel="noopener noreferrer" class="btn-press p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/5 dark:border-white/10 hover:border-blue-500/50 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--text-secondary)]">Facebook ຕິດຕໍ່</p>
+              <p class="font-display font-bold text-base">Alex Xay (Facebook)</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="tel:+8562091415737" class="btn-press px-5 py-3 rounded-2xl bg-pinkaccent-500 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-pink-glow">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>ໂທຫາຮ້ານຄ້າທັນທີ</span>
+          </a>
+          <a href="mailto:alex889100@gmail.com?subject=ສອບຖາມຂໍ້ມູນ%20LAO%20COIN%20STORE" class="btn-press px-5 py-3 rounded-2xl bg-black/5 dark:bg-white/10 font-bold text-xs sm:text-sm inline-flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>ສົ່ງອີເມວສອບຖາມ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: STORE MANAGEMENT DASHBOARD (OWNER / ADMIN / PRODUCT MANAGER) ==================== -->
+    <section id="view-admin" class="hidden space-y-6 animate-in">
+      <!-- Management Header & Current Role Badge -->
+      <div class="pixel-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-pinkaccent-500">ລະບົບຈັດການຫຼັງບ້ານ</span>
+            <span id="currentRoleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-pinkaccent-500/15 text-pinkaccent-500">-</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-1">ສູນຄວບຄຸມຮ້ານ LAO COIN STORE</h1>
+          <p class="text-xs text-[var(--text-secondary)] mt-0.5" id="currentRolePermissionsDesc">
+            ຈັດການສິນຄ້າ, ຄິດໄລ່ລາຄາຂາຍ, ກວດສອບຄຳສັ່ງຊື້ ແລະ ຕັ້ງຄ່າລະບົບແບບ Real-time
+          </p>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="adminTabBtn-products" onclick="switchAdminSubTab('products')" class="admin-subtab btn-press hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-pinkaccent-500 text-white">
+            ສິນຄ້າ &amp; ຄິດໄລ່ລາຄາ
+          </button>
+          <button id="adminTabBtn-orders" onclick="switchAdminSubTab('orders')" class="admin-subtab btn-press hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">
+            ຄຳສັ່ງຊື້ &amp; ສະລິບ
+          </button>
+          <button id="adminTabBtn-settings" onclick="switchAdminSubTab('settings')" class="admin-subtab btn-press hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">
+            ຕັ້ງຄ່າຮ້ານ
+          </button>
+          <button id="adminTabBtn-roles" onclick="switchAdminSubTab('roles')" class="admin-subtab btn-press hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">
+            ສິດຜູ້ດູແລ
+          </button>
+          <button id="adminTabBtn-security" onclick="switchAdminSubTab('security')" class="admin-subtab btn-press hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">
+            Rules &amp; Cloud Functions
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB A: PRODUCT & PRICING MANAGEMENT (Owner & Product Manager) -->
+      <div id="adminSub-products" class="hidden space-y-6">
+        <!-- Quick Pricing & Margin Calculator Card -->
+        <div class="pixel-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/5 dark:border-white/5 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold">ເຄື່ອງຄຳນວນຕົ້ນທຶນ &amp; ລາຄາຂາຍ (THB → LAK)</h2>
+              <p class="text-xs text-[var(--text-secondary)]">
+                ສູດຄຳນວນ: ຕົ້ນທຶນລວມ = ຕົ້ນທຶນ THB × ອັດຕາແລກປ່ຽນ × (1 + ຄ່າທຳນຽມ%) | ລາຄາເປົ້າໝາຍ = ຕົ້ນທຶນລວມ × (1 + ກຳໄລ%)
+              </p>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 text-[var(--text-secondary)] self-start">
+              ອັດຕາ: <strong id="calcBadgeRate">680</strong> | ທຳນຽມ: <strong id="calcBadgeFee">1%</strong> | ກຳໄລ: <strong id="calcBadgeProfit">10%</strong>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">ຕົ້ນທຶນເງິນບາດ (THB)</label>
+              <input type="number" id="quickCalcCostTHB" step="0.01" min="0" value="10" oninput="runQuickCalculator()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">ອັດຕາແລກປ່ຽນ (LAK/THB)</label>
+              <input type="number" id="quickCalcRate" step="1" min="1" value="680" oninput="runQuickCalculator()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">ຄ່າທຳນຽມ (%)</label>
+              <input type="number" id="quickCalcFee" step="0.1" min="0" value="1" oninput="runQuickCalculator()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[var(--text-secondary)] mb-1">ເປີເຊັນກຳໄລ (%)</label>
+              <input type="number" id="quickCalcProfit" step="0.5" min="0" value="10" oninput="runQuickCalculator()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/5">
+              <p class="text-[11px] text-[var(--text-secondary)]">ຕົ້ນທຶນລວມ (ລວມຄ່າທຳນຽມ)</p>
+              <p id="quickCalcTotalCostLAK" class="font-display font-extrabold text-base sm:text-lg mt-0.5">6,868 LAK</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-pinkaccent-500/10 border border-pinkaccent-500/25">
+              <p class="text-[11px] text-pinkaccent-500 font-bold">ລາຄາຂາຍເປົ້າໝາຍ (ຕາມສູດ)</p>
+              <p id="quickCalcTargetLAK" class="font-display font-extrabold text-base sm:text-lg text-pinkaccent-500 mt-0.5">7,555 LAK</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+              <p class="text-[11px] text-emerald-500 font-bold">ແນະນຳປັດຂຶ້ນ (ຫຼັກ 500 LAK)</p>
+              <p id="quickCalcRoundedLAK" class="font-display font-extrabold text-base sm:text-lg text-emerald-500 mt-0.5">8,000 LAK</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Catalog Management Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">ລາຍການແພັກເກັດສິນຄ້າທັງໝົດໃນລະບົບ</h2>
+            <p class="text-xs text-[var(--text-secondary)]">
+              ສິນຄ້າທີ່ເປີດການຂາຍ (<span class="text-emerald-500 font-bold">isActive = true</span>) ຈະສະແດງໃຫ້ລູກຄ້າເຫັນທັນທີ, ສ່ວນສິນຄ້າທີ່ປິດການຂາຍຈະຖືກເຊື່ອງຈາກໜ້າຮ້ານ
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="seedInitialProductsBtn" onclick="seedInitialProductsToFirestore()" class="btn-press hidden px-4 py-2.5 rounded-2xl bg-amber-500/15 text-amber-500 border border-amber-500/30 text-xs font-bold">
+              ນຳເຂົ້າແພັກເກັດເລີ່ມຕົ້ນ 8 ລາຍການ
+            </button>
+            <button onclick="openProductEditorModal()" class="btn-press px-4 py-2.5 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs sm:text-sm font-bold shadow-pink-glow flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>ເພີ່ມແພັກເກັດຫຼຽນໃໝ່</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Products List -->
+        <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- SUB-TAB B: ORDER & PAYMENT VERIFICATION (Owner & Admin) -->
+      <div id="adminSub-orders" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">ຈັດການຄຳສັ່ງຊື້ ແລະ ກວດສອບການຊຳລະເງິນ</h2>
+            <p class="text-xs text-[var(--text-secondary)]">ກວດສອບສະລິບການໂອນເງິນຂອງລູກຄ້າ ແລະ ອັບເດດສະຖານະການຈັດສົ່ງຫຼຽນ</p>
+          </div>
+          <select id="adminOrderFilterSelect" onchange="renderAdminOrdersList()" class="px-3.5 py-2.5 rounded-2xl bg-[var(--bg-card)] border border-black/10 dark:border-white/15 text-xs font-bold focus:outline-none focus:border-pinkaccent-500">
+            <option value="ALL">ສະແດງທຸກສະຖານະ</option>
+            <option value="ລໍຖ້າກວດສອບການຊຳລະເງິນ">ລໍຖ້າກວດສອບສະລິບ</option>
+            <option value="ລໍຖ້າຊຳລະເງິນ">ລໍຖ້າຊຳລະເງິນ</option>
+            <option value="ກຳລັງດຳເນີນການ">ກຳລັງດຳເນີນການ</option>
+            <option value="ເຕີມສຳເລັດ">ເຕີມສຳເລັດ</option>
+            <option value="ບໍ່ສຳເລັດ">ບໍ່ສຳເລັດ</option>
+            <option value="ຍົກເລີກຄຳສັ່ງຊື້">ຍົກເລີກຄຳສັ່ງຊື້</option>
+            <option value="ຄືນເງິນ ຫຼື ລໍຖ້າຄືນເງິນ">ຄືນເງິນ ຫຼື ລໍຖ້າຄືນເງິນ</option>
+          </select>
+        </div>
+
+        <div id="adminOrdersListContainer" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- SUB-TAB C: STORE SETTINGS (Owner Only) -->
+      <div id="adminSub-settings" class="hidden space-y-5">
+        <form onsubmit="saveStoreSettingsForm(event)" class="pixel-card p-6 sm:p-7 space-y-6">
+          <div class="border-b border-black/5 dark:border-white/5 pb-4">
+            <h2 class="text-lg sm:text-xl font-extrabold">ຕັ້ງຄ່າຮ້ານຄ້າ (settings/storeConfig)</h2>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">
+              ປັບປ່ຽນສະຖານະເປີດ-ປິດຮ້ານ, ອັດຕາແລກປ່ຽນ, ຄ່າທຳນຽມ, ເປີເຊັນກຳໄລ ແລະ ບັນຊີຮັບຊຳລະເງິນ
+            </p>
+          </div>
+
+          <!-- Store Open / Close Toggle -->
+          <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 flex items-center justify-between gap-4">
+            <div>
+              <p class="font-extrabold text-sm sm:text-base">ສະຖານະການເປີດໃຫ້ບໍລິການຮ້ານ</p>
+              <p class="text-xs text-[var(--text-secondary)]">ຫາກປິດຮ້ານຊົ່ວຄາວ ລູກຄ້າຈະບໍ່ສາມາດສ້າງຄຳສັ່ງຊື້ໃໝ່ໄດ້</p>
+            </div>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer shrink-0">
+              <input type="checkbox" id="settingIsStoreOpen" class="w-5 h-5 accent-pinkaccent-500 rounded cursor-pointer" />
+              <span id="settingIsStoreOpenLabel" class="text-xs sm:text-sm font-extrabold text-emerald-500">ເປີດຮ້ານປົກກະຕິ</span>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5">ຂໍ້ຄວາມແຈ້ງເຕືອນເມື່ອປິດຮ້ານຊົ່ວຄາວ (ທາງເລືອກ)</label>
+            <input type="text" id="settingStoreNotice" maxlength="180" placeholder="ຕົວຢ່າງ: ຂະນະນີ້ຮ້ານກຳລັງປິດປັບປຸງລະບົບຊົ່ວຄາວ ຈະເປີດໃຫ້ບໍລິການອີກຄັ້ງເວລາ 18:00" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 text-sm focus:outline-none focus:border-pinkaccent-500" />
+          </div>
+
+          <!-- Pricing Formula Defaults -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">ອັດຕາແລກປ່ຽນມາດຕະຖານ (LAK / 1 THB)</label>
+              <input type="number" id="settingExchangeRate" required min="1" step="1" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">ຄ່າທຳນຽມມາດຕະຖານ (%)</label>
+              <input type="number" id="settingFeePercent" required min="0" step="0.1" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">ກຳໄລເປົ້າໝາຍມາດຕະຖານ (%)</label>
+              <input type="number" id="settingProfitPercent" required min="0" step="0.5" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+          </div>
+
+          <!-- Bank Account Settings -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-black/5 dark:border-white/5">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">ຊື່ບັນຊີຮັບເງິນ (Bank Account Name)</label>
+              <input type="text" id="settingBankName" required maxlength="80" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">ເລກບັນຊີຮັບເງິນ (Bank Account Number)</label>
+              <input type="text" id="settingBankNumber" required maxlength="40" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="submit" id="saveStoreSettingsBtn" class="btn-press px-6 py-3.5 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white font-bold text-sm shadow-pink-glow">
+              ບັນທຶກການຕັ້ງຄ່າຮ້ານຄ້າ
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SUB-TAB D: MULTI-ADMIN & ROLE MANAGEMENT (Owner Only) -->
+      <div id="adminSub-roles" class="hidden space-y-6">
+        <div class="pixel-card p-6 space-y-5">
+          <div class="border-b border-black/5 dark:border-white/5 pb-4">
+            <h2 class="text-lg sm:text-xl font-extrabold">ຈັດການສິດຜູ້ດູແລລະບົບ (Multi-Admin RBAC)</h2>
+            <p class="text-xs text-[var(--text-secondary)] mt-1">
+              ເພີ່ມທີມງານຜູ້ດູແລໄດ້ຫຼາຍຄົນໂດຍກຳນົດບົດບາດຕາມໜ້າທີ່ (ຜູ້ໃຊ້ທົ່ວໄປບໍ່ສາມາດເພີ່ມສິດໃຫ້ຕົນເອງໄດ້)
+            </p>
+          </div>
+
+          <!-- Role Definitions Summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-pinkaccent-500/10 border border-pinkaccent-500/20 space-y-1">
+              <p class="font-extrabold text-pinkaccent-500">Owner (ເຈົ້າຂອງຮ້ານ)</p>
+              <p class="text-[var(--text-secondary)]">ຈັດການໄດ້ທັງໝົດ: ສິນຄ້າ, ລາຄາ, ຕັ້ງຄ່າຮ້ານ, ກວດສອບຄຳສັ່ງຊື້ ແລະ ແຕ່ງຕັ້ງຜູ້ດູແລ</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/20 space-y-1">
+              <p class="font-extrabold text-sky-400">Admin (ຜູ້ດູແລຄຳສັ່ງຊື້)</p>
+              <p class="text-[var(--text-secondary)]">ຈັດການຄຳສັ່ງຊື້, ກວດສອບສະລິບການຊຳລະເງິນ ແລະ ອັບເດດສະຖານະການເຕີມຫຼຽນ</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+              <p class="font-extrabold text-emerald-500">Product Manager (ຜູ້ຈັດການສິນຄ້າ)</p>
+              <p class="text-[var(--text-secondary)]">ເພີ່ມສິນຄ້າ, ແກ້ໄຂລາຄາຂາຍ/ຕົ້ນທຶນ ແລະ ເປີດ-ປິດການຂາຍສິນຄ້າແຕ່ລະລາຍການ</p>
+            </div>
+          </div>
+
+          <!-- Add New Staff Form -->
+          <form onsubmit="addOrUpdateStaffRole(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold mb-1">ອີເມວ Google ຂອງຜູ້ດູແລ</label>
+              <input type="email" id="staffEmailInput" required placeholder="example@gmail.com" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">ຊື່ຜູ້ດູແລ (ທາງເລືອກ)</label>
+              <input type="text" id="staffNameInput" maxlength="50" placeholder="ຊື່ທີມງານ" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">ບົດບາດ (Role)</label>
+              <select id="staffRoleSelect" class="w-full px-3.5 py-3 rounded-2xl bg-[var(--bg-card)] border border-black/10 dark:border-white/15 text-sm font-bold focus:outline-none focus:border-pinkaccent-500">
+                <option value="admin">Admin</option>
+                <option value="product_manager">Product Manager</option>
+                <option value="owner">Owner</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4 flex justify-end">
+              <button type="submit" class="btn-press px-5 py-3 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs sm:text-sm font-bold shadow-pink-glow">
+                ບັນທຶກສິດຜູ້ດູແລ
+              </button>
+            </div>
+          </form>
+
+          <!-- Current Staff List -->
+          <div class="space-y-3 pt-3 border-t border-black/5 dark:border-white/5">
+            <h3 class="text-sm font-extrabold">ລາຍຊື່ຜູ້ດູແລລະບົບປັດຈຸບັນ</h3>
+            <div id="staffRolesList" class="space-y-2.5">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB E: SECURITY RULES & CLOUD FUNCTIONS DEPLOYMENT (Owner Only) -->
+      <div id="adminSub-security" class="hidden space-y-6">
+        <div class="pixel-card p-6 space-y-5">
+          <div>
+            <span class="text-xs font-bold text-pinkaccent-500">ການຕັ້ງຄ່າຄວາມປອດໄພຝັ່ງ Server</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1">Firestore Security Rules &amp; Firebase Cloud Functions</h2>
+            <p class="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
+              ເພື່ອປ້ອງກັນການແກ້ໄຂລາຄາ, ການສັ່ງຊື້ສິນຄ້າທີ່ປິດການຂາຍແລ້ວ ແລະ ການປອມແປງສິດ Admin ຜ່ານ Developer Tools, ໃຫ້ນຳໂຄ້ດດ້ານລຸ່ມໄປຕິດຕັ້ງໃນ Firebase Console ຂອງໂປຣເຈັກ <strong>my-money-6e7b9</strong>.
+            </p>
+          </div>
+
+          <!-- 1. Firestore Rules -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold">1. Firestore Security Rules (firestore.rules)</h3>
+              <button type="button" onclick="copyCodeBlock('firestoreRulesCode', 'ຄັດລອກ Firestore Rules ສຳເລັດແລ້ວ')" class="btn-press px-3 py-1.5 rounded-xl bg-pinkaccent-500/15 text-pinkaccent-500 text-xs font-bold">
+                ຄັດລອກ Rules
+              </button>
+            </div>
+            <pre id="firestoreRulesCode" class="p-4 rounded-2xl bg-matte-950 text-gray-200 font-mono text-[11px] overflow-x-auto border border-white/10 leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function emailKey() {
+      return request.auth.token.email.lower();
+    }
+
+    function hasStaffDoc() {
+      return isSignedIn() && exists(/databases/$(database)/documents/staff_roles/$(emailKey()));
+    }
+
+    function staffRole() {
+      return hasStaffDoc()
+        ? get(/databases/$(database)/documents/staff_roles/$(emailKey())).data.role
+        : '';
+    }
+
+    // Check Firebase Custom Claims OR verified staff_roles document + primary owner bootstrap
+    function isOwner() {
+      return isSignedIn() &amp;&amp; (
+        request.auth.token.role == 'owner' ||
+        staffRole() == 'owner' ||
+        emailKey() == 'alex889100@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isSignedIn() &amp;&amp; (
+        isOwner() ||
+        request.auth.token.role == 'admin' ||
+        staffRole() == 'admin'
+      );
+    }
+
+    function isProductManager() {
+      return isSignedIn() &amp;&amp; (
+        isOwner() ||
+        request.auth.token.role == 'product_manager' ||
+        staffRole() == 'product_manager'
+      );
+    }
+
+    // Products: Public can read active products; Staff can read all; Only Owner/Product Manager can write
+    match /products/{productId} {
+      allow read: if resource.data.isActive == true || isProductManager() || isAdmin();
+      allow create, update, delete: if isProductManager();
+    }
+
+    // Store Settings: Public can read storeConfig; Only Owner can modify
+    match /settings/storeConfig {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Multi-Admin Staff Roles: Only Owner can assign or revoke roles (Prevents privilege escalation)
+    match /staff_roles/{staffEmail} {
+      allow read: if isSignedIn() &amp;&amp; (isOwner() || emailKey() == staffEmail);
+      allow write: if isOwner();
+    }
+
+    // Users Profile
+    match /users/{userId} {
+      allow read, write: if isSignedIn() &amp;&amp; request.auth.uid == userId;
+    }
+
+    // Orders: Server-enforced active product, open store, and exact sellingPriceLAK check
+    match /orders/{orderId} {
+      allow read: if isSignedIn() &amp;&amp; (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn()
+        &amp;&amp; request.resource.data.userId == request.auth.uid
+        &amp;&amp; request.resource.data.paymentStatus == 'unpaid'
+        &amp;&amp; request.resource.data.orderStatus == 'ລໍຖ້າຊຳລະເງິນ'
+        &amp;&amp; get(/databases/$(database)/documents/settings/storeConfig).data.isStoreOpen == true
+        &amp;&amp; get(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.isActive == true
+        &amp;&amp; request.resource.data.totalPriceLAK == get(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.sellingPriceLAK
+        &amp;&amp; request.resource.data.coinAmount == get(/databases/$(database)/documents/products/$(request.resource.data.productId)).data.coinAmount;
+
+      // Customers can only attach payment slip; Admin/Owner can update order status
+      allow update: if isAdmin() || (
+        isSignedIn()
+        &amp;&amp; resource.data.userId == request.auth.uid
+        &amp;&amp; request.resource.data.totalPriceLAK == resource.data.totalPriceLAK
+        &amp;&amp; request.resource.data.coinAmount == resource.data.coinAmount
+        &amp;&amp; request.resource.data.productId == resource.data.productId
+        &amp;&amp; request.resource.data.orderStatus in ['ລໍຖ້າຊຳລະເງິນ', 'ລໍຖ້າກວດສອບການຊຳລະເງິນ']
+      );
+    }
+
+    // Payments &amp; Notifications
+    match /payments/{paymentId} {
+      allow read: if isSignedIn() &amp;&amp; (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &amp;&amp; request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin();
+    }
+
+    match /notifications/{notifId} {
+      allow read, update: if isAdmin();
+      allow create: if isSignedIn();
+    }
+  }
+}</pre>
+          </div>
+
+          <!-- 2. Cloud Functions -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-extrabold">2. Firebase Cloud Functions (functions/index.js)</h3>
+              <button type="button" onclick="copyCodeBlock('cloudFunctionsCode', 'ຄັດລອກ Cloud Functions ສຳເລັດແລ້ວ')" class="btn-press px-3 py-1.5 rounded-xl bg-pinkaccent-500/15 text-pinkaccent-500 text-xs font-bold">
+                ຄັດລອກ Cloud Functions
+              </button>
+            </div>
+            <pre id="cloudFunctionsCode" class="p-4 rounded-2xl bg-matte-950 text-gray-200 font-mono text-[11px] overflow-x-auto border border-white/10 leading-relaxed">const { onDocumentCreated, onDocumentWritten } = require('firebase-functions/v2/firestore');
+const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const admin = require('firebase-admin');
+admin.initializeApp();
+const db = admin.firestore();
+
+// 1. Automatically sync Firebase Auth Custom Claims whenever staff_roles changes
+exports.syncStaffCustomClaims = onDocumentWritten('staff_roles/{email}', async (event) => {
+  const email = event.params.email.toLowerCase();
+  const afterData = event.data?.after?.exists ? event.data.after.data() : null;
+  try {
+    const userRecord = await admin.auth().getUserByEmail(email);
+    const newRole = afterData &amp;&amp; ['owner', 'admin', 'product_manager'].includes(afterData.role)
+      ? afterData.role
+      : null;
+    await admin.auth().setCustomUserClaims(userRecord.uid, newRole ? { role: newRole } : {});
+  } catch (err) {
+    console.log('User not yet registered in Auth or sync skipped:', email, err.message);
+  }
+});
+
+// 2. Server-side validation trigger when a new Order is created
+exports.validateNewOrderServerSide = onDocumentCreated('orders/{orderId}', async (event) => {
+  const snap = event.data;
+  if (!snap) return;
+  const order = snap.data();
+
+  const [storeSnap, prodSnap] = await Promise.all([
+    db.doc('settings/storeConfig').get(),
+    db.doc(`products/${order.productId}`).get()
+  ]);
+
+  const storeOpen = !storeSnap.exists || storeSnap.data().isStoreOpen !== false;
+  const product = prodSnap.exists ? prodSnap.data() : null;
+
+  if (!storeOpen || !product || product.isActive !== true) {
+    await snap.ref.update({
+      orderStatus: 'ຍົກເລີກຄຳສັ່ງຊື້',
+      cancelReason: 'ສິນຄ້າຖືກປິດການຂາຍ ຫຼື ຮ້ານປິດຊົ່ວຄາວ',
+      updatedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    return;
+  }
+
+  // Enforce exact server price if mismatched
+  if (Number(order.totalPriceLAK) !== Number(product.sellingPriceLAK) || Number(order.coinAmount) !== Number(product.coinAmount)) {
+    await snap.ref.update({
+      totalPriceLAK: Number(product.sellingPriceLAK),
+      coinAmount: Number(product.coinAmount),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+  }
+});
+
+// 3. Callable Function for strictly server-created orders
+exports.createValidatedOrder = onCall(async (request) => {
+  if (!request.auth) {
+    throw new HttpsError('unauthenticated', 'ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນ');
+  }
+  const { orderId, productId, tiktokUsername, customerPhone } = request.data || {};
+  if (!orderId || !productId || !tiktokUsername || !customerPhone) {
+    throw new HttpsError('invalid-argument', 'ຂໍ້ມູນຄຳສັ່ງຊື້ບໍ່ຄົບຖ້ວນ');
+  }
+
+  const [storeSnap, prodSnap] = await Promise.all([
+    db.doc('settings/storeConfig').get(),
+    db.doc(`products/${productId}`).get()
+  ]);
+
+  if (storeSnap.exists &amp;&amp; storeSnap.data().isStoreOpen === false) {
+    throw new HttpsError('failed-precondition', 'ຮ້ານປິດໃຫ້ບໍລິການຊົ່ວຄາວ');
+  }
+  if (!prodSnap.exists || prodSnap.data().isActive !== true) {
+    throw new HttpsError('failed-precondition', 'ແພັກເກັດສິນຄ້ານີ້ປິດການຂາຍແລ້ວ');
+  }
+
+  const product = prodSnap.data();
+  const nowISO = new Date().toISOString();
+  const orderData = {
+    orderId,
+    userId: request.auth.uid,
+    productId,
+    coinAmount: Number(product.coinAmount),
+    tiktokUsername: String(tiktokUsername).trim(),
+    customerEmail: request.auth.token.email || '',
+    customerPhone: String(customerPhone).trim(),
+    totalPriceLAK: Number(product.sellingPriceLAK),
+    paymentStatus: 'unpaid',
+    orderStatus: 'ລໍຖ້າຊຳລະເງິນ',
+    paymentProofPath: '',
+    paymentProofUrl: '',
+    deliveryFiles: [],
+    statusHistory: [{ status: 'ລໍຖ້າຊຳລະເງິນ', actor: request.auth.token.email || request.auth.uid, timestamp: nowISO }],
+    createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    updatedAt: admin.firestore.FieldValue.serverTimestamp()
+  };
+
+  await db.doc(`orders/${orderId}`).set(orderData);
+  return { success: true, orderId, totalPriceLAK: orderData.totalPriceLAK };
+});</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-black/5 dark:border-white/5 mt-12 py-8 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-[var(--text-secondary)]">
+      <div class="space-y-1.5">
+        <p class="font-display font-extrabold text-sm text-[var(--text-primary)]">
+          LAO COIN <span class="text-pinkaccent-500">STORE</span>
+        </p>
+        <p>ພັດທະນາໂດຍ: <strong class="text-[var(--text-primary)]">Alex Xay</strong> | ອີເມວ: <a href="mailto:alex889100@gmail.com" class="underline hover:text-pinkaccent-500">alex889100@gmail.com</a></p>
+        <p>WhatsApp: <a href="https://wa.me/8562091415737" target="_blank" rel="noopener noreferrer" class="underline hover:text-pinkaccent-500">+8562091415737</a></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="https://www.tiktok.com/@alex_xa158?_r=1" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-black/5 dark:bg-white/5 hover:text-pinkaccent-500 font-semibold">TikTok</a>
+        <a href="https://www.facebook.com/share/18gUargERf/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-black/5 dark:bg-white/5 hover:text-pinkaccent-500 font-semibold">Facebook</a>
+        <button onclick="switchView('terms')" class="px-3.5 py-2 rounded-full bg-black/5 dark:bg-white/5 hover:text-pinkaccent-500 font-semibold">ເງື່ອນໄຂການໃຫ້ບໍລິການ</button>
+        <button id="footerInstallBtn" onclick="triggerInstallPWA()" class="px-3.5 py-2 rounded-full bg-pinkaccent-500/15 text-pinkaccent-500 font-semibold">ຕິດຕັ້ງລົງໜ້າຈໍຫຼັກ</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: CHECKOUT & ORDER CREATION ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 p-0 sm:p-4">
+    <div class="pixel-card w-full max-w-lg rounded-b-none sm:rounded-3xl p-6 sm:p-7 max-h-[92vh] overflow-y-auto space-y-5 shadow-2xl animate-in">
+      <div class="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-4">
+        <div>
+          <span class="text-xs font-bold text-pinkaccent-500">ຂັ້ນຕອນການສັ່ງຊື້</span>
+          <h2 class="text-xl font-extrabold">ຢືນຢັນລາຍລະອຽດຄຳສັ່ງຊື້</h2>
+        </div>
+        <button onclick="closeCheckoutModal()" class="btn-press w-9 h-9 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Selected Package Summary Box -->
+      <div class="p-4 rounded-2xl bg-pinkaccent-500/10 border border-pinkaccent-500/25 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-pinkaccent-500 text-white flex items-center justify-center font-display font-extrabold">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--text-secondary)]">ແພັກເກັດທີ່ເລືອກ</p>
+              <p id="checkoutCoinAmount" class="font-display font-extrabold text-lg">0 TikTok Coins</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-[var(--text-secondary)]">ຍອດຊຳລະ</p>
+            <p id="checkoutPriceLAK" class="font-display font-extrabold text-lg text-pinkaccent-500">0 LAK</p>
+          </div>
+        </div>
+        <p id="checkoutProductDesc" class="hidden text-xs text-[var(--text-secondary)] pt-1 border-t border-pinkaccent-500/15"></p>
+      </div>
+
+      <!-- Safety Reminder -->
+      <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-600 dark:text-amber-300 flex items-start gap-2.5">
+        <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span><strong>ຄວາມປອດໄພ:</strong> ຫ້າມປ້ອນລະຫັດຜ່ານ TikTok ຫຼື ລະຫັດ OTP ເດັດຂາດ ທາງຮ້ານຕ້ອງການພຽງ TikTok Username ຫຼື TikTok User ID ເພື່ອຈັດສົ່ງຫຼຽນເທົ່ານັ້ນ.</span>
+      </div>
+
+      <!-- Order Form -->
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-1.5">ອີເມວບັນຊີ Google ຂອງທ່ານ</label>
+          <input type="email" id="checkoutEmailInput" readonly class="w-full px-4 py-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-sm text-[var(--text-secondary)] cursor-not-allowed" />
+        </div>
+
+        <div>
+          <label for="tiktokUsernameInput" class="block text-xs font-bold mb-1.5">
+            TikTok Username ຫຼື TikTok User ID <span class="text-pinkaccent-500">*</span>
+          </label>
+          <input type="text" id="tiktokUsernameInput" required maxlength="64" placeholder="ຕົວຢ່າງ: @alex_xa158 ຫຼື ຕົວເລກ User ID" class="w-full px-4 py-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 text-sm focus:outline-none focus:border-pinkaccent-500" />
+          <p class="text-[11px] text-[var(--text-secondary)] mt-1">ກະລຸນາກວດສອບຕົວສະກົດຊື່ບັນຊີໃຫ້ຖືກຕ້ອງກ່ອນກົດຢືນຢັນ</p>
+        </div>
+
+        <div>
+          <label for="customerPhoneInput" class="block text-xs font-bold mb-1.5">
+            ເບີໂທລະສັບສຳລັບຕິດຕໍ່ກັບ <span class="text-pinkaccent-500">*</span>
+          </label>
+          <input type="tel" id="customerPhoneInput" required maxlength="20" placeholder="ຕົວຢ່າງ: 02091415737 ຫຼື +8562091415737" class="w-full px-4 py-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 text-sm focus:outline-none focus:border-pinkaccent-500" />
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button type="button" onclick="closeCheckoutModal()" class="btn-press flex-1 py-3.5 rounded-2xl bg-black/5 dark:bg-white/10 font-bold text-sm">
+            ຍົກເລີກ
+          </button>
+          <button type="submit" id="confirmOrderBtn" class="btn-press flex-[2] py-3.5 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white font-bold text-sm shadow-pink-glow flex items-center justify-center gap-2">
+            <span>ຢືນຢັນການສັ່ງຊື້</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ORDER DETAIL, PAYMENT & REAL SLIP UPLOAD ==================== -->
+  <div id="orderDetailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4">
+    <div class="pixel-card w-full max-w-xl rounded-b-none sm:rounded-3xl p-6 sm:p-7 max-h-[94vh] overflow-y-auto space-y-5 shadow-2xl animate-in">
+      <div class="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-4">
+        <div>
+          <span class="text-xs font-bold text-pinkaccent-500">ລາຍລະອຽດຄຳສັ່ງຊື້</span>
+          <h2 id="detailOrderId" class="font-display text-lg sm:text-xl font-extrabold">Order ID: -</h2>
+        </div>
+        <button onclick="closeOrderDetailModal()" class="btn-press w-9 h-9 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Current Status Banner -->
+      <div id="detailStatusBox" class="p-4 rounded-2xl border flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs opacity-80">ສະຖານະປັດຈຸບັນ</p>
+          <p id="detailOrderStatusText" class="text-base font-extrabold mt-0.5">-</p>
+        </div>
+        <span id="detailPaymentBadge" class="px-3 py-1 rounded-full text-xs font-bold">-</span>
+      </div>
+
+      <!-- Order Info Summary -->
+      <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] space-y-2.5 text-xs sm:text-sm">
+        <div class="flex justify-between">
+          <span class="text-[var(--text-secondary)]">ແພັກເກັດ:</span>
+          <span id="detailCoinAmount" class="font-display font-bold">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[var(--text-secondary)]">TikTok Username / ID:</span>
+          <span id="detailTiktokUser" class="font-bold text-pinkaccent-500">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[var(--text-secondary)]">ອີເມວຜູ້ສັ່ງຊື້:</span>
+          <span id="detailEmail" class="font-medium">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[var(--text-secondary)]">ເບີໂທຕິດຕໍ່:</span>
+          <span id="detailPhone" class="font-medium">-</span>
+        </div>
+        <div class="flex justify-between border-t border-black/5 dark:border-white/10 pt-2.5">
+          <span class="font-bold">ຈຳນວນເງິນທີ່ຕ້ອງໂອນ:</span>
+          <span id="detailTotalLAK" class="font-display font-extrabold text-base text-pinkaccent-500">-</span>
+        </div>
+      </div>
+
+      <!-- Bank Transfer Destination Card -->
+      <div id="bankTransferSection" class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-matte-900 to-matte-800 text-white border border-white/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-pinkaccent-400">ບັນຊີຮັບຊຳລະເງິນ</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10">ໂອນສະກຸນເງິນ LAK</span>
+        </div>
+        <div class="space-y-1">
+          <p class="text-xs text-gray-400">ຊື່ບັນຊີ</p>
+          <p id="detailBankName" class="font-display font-extrabold text-base sm:text-lg tracking-wide">ALEX XAYYASENG MR</p>
+        </div>
+        <div class="flex items-center justify-between gap-2 bg-black/30 p-3 rounded-xl border border-white/10">
+          <div>
+            <p class="text-[11px] text-gray-400">ເລກບັນຊີ</p>
+            <p id="detailBankNumber" class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-pinkaccent-400">0451251538943</p>
+          </div>
+          <button type="button" onclick="copyBankNumber()" class="btn-press px-4 py-2.5 rounded-xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs font-bold flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>ຄັດລອກເລກບັນຊີ</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-gray-300">
+          * ກະລຸນາໂອນເງິນໃຫ້ຕົງຕາມຍອດ <strong id="detailExactAmountNote" class="text-white">0 LAK</strong> ແລ້ວແນບຫຼັກຖານການໂອນເງິນດ້ານລຸ່ມ.
+        </p>
+      </div>
+
+      <!-- Uploaded Payment Proof Viewer -->
+      <div id="existingProofSection" class="hidden space-y-2">
+        <p class="text-xs font-bold">ຫຼັກຖານການໂອນເງິນທີ່ແນບໄວ້</p>
+        <div class="p-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 space-y-2">
+          <img id="existingProofImg" src="" alt="ຫຼັກຖານການໂອນເງິນ" class="w-full max-h-64 object-contain rounded-xl bg-black/20" />
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--text-secondary)]">ສະຖານະ: ລໍຖ້າຜູ້ດູແລກວດສອບຍອດເງິນ</span>
+            <a id="existingProofLink" href="#" target="_blank" rel="noopener noreferrer" class="text-pinkaccent-500 font-bold underline">ເປີດເບິ່ງຮູບຕົ້ນສະບັບ</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Image Upload Section (Firebase Storage) -->
+      <div id="slipUploadSection" class="space-y-3 border-t border-black/5 dark:border-white/5 pt-4">
+        <div class="flex items-center justify-between">
+          <label class="text-xs sm:text-sm font-extrabold">ແນບຫຼັກຖານການໂອນເງິນ (ສະລິບ)</label>
+          <span class="text-[11px] text-[var(--text-secondary)]">JPG, JPEG, PNG, WebP (ບໍ່ເກີນ 5MB)</span>
+        </div>
+
+        <!-- File Input Controls: Gallery & Camera -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="btn-press cursor-pointer p-3.5 rounded-2xl border border-dashed border-pinkaccent-500/50 bg-pinkaccent-500/5 hover:bg-pinkaccent-500/10 flex flex-col items-center justify-center gap-1.5 text-center">
+            <svg class="w-5 h-5 text-pinkaccent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span class="text-xs font-bold">ເລືອກຮູບຈາກຄັງຮູບ</span>
+            <input type="file" id="slipGalleryInput" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" onchange="handleSlipFileSelected(event)" />
+          </label>
+
+          <label class="btn-press cursor-pointer p-3.5 rounded-2xl border border-dashed border-black/20 dark:border-white/20 bg-black/[0.02] dark:bg-white/[0.03] hover:border-pinkaccent-500/50 flex flex-col items-center justify-center gap-1.5 text-center">
+            <svg class="w-5 h-5 text-pinkaccent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span class="text-xs font-bold">ຖ່າຍຮູບສະລິບ</span>
+            <input type="file" id="slipCameraInput" accept="image/jpeg,image/jpg,image/png,image/webp" capture="environment" class="hidden" onchange="handleSlipFileSelected(event)" />
+          </label>
+        </div>
+
+        <!-- Preview Before Upload -->
+        <div id="slipPreviewBox" class="hidden p-3.5 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="slipFileName" class="text-xs font-semibold truncate max-w-[220px]">-</span>
+            <button type="button" onclick="clearSelectedSlip()" class="text-xs font-bold text-rose-500 hover:underline">
+              ຍົກເລີກຮູບທີ່ເລືອກ
+            </button>
+          </div>
+
+          <img id="slipPreviewImg" src="" alt="ຕົວຢ່າງສະລິບ" class="w-full max-h-60 object-contain rounded-xl bg-black/20" />
+
+          <!-- Real Upload Progress Bar -->
+          <div id="uploadProgressWrapper" class="hidden space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span>ກຳລັງອັບໂຫຼດໄຟລ໌ໄປຍັງ Firebase Storage...</span>
+              <span id="uploadProgressPercent" class="text-pinkaccent-500">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+              <div id="uploadProgressBar" class="h-full bg-pinkaccent-500 transition-all duration-150" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button type="button" id="uploadSlipSubmitBtn" onclick="uploadSlipToFirebase()" class="btn-press w-full py-3.5 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white font-bold text-sm shadow-pink-glow flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>ຢືນຢັນສົ່ງຫຼັກຖານການໂອນເງິນ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Delivery Proof Files Section (Visible when Admin attaches delivery proof) -->
+      <div id="adminDeliverySection" class="hidden space-y-2 border-t border-black/5 dark:border-white/5 pt-4">
+        <p class="text-xs font-bold text-emerald-500">ຫຼັກຖານການດຳເນີນການຈາກຜູ້ດູແລຮ້ານ</p>
+        <div id="adminDeliveryList" class="space-y-2"></div>
+      </div>
+
+      <!-- Status Timeline History -->
+      <div class="space-y-2 border-t border-black/5 dark:border-white/5 pt-4">
+        <p class="text-xs font-bold">ປະຫວັດການດຳເນີນການ</p>
+        <div id="detailTimeline" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PRODUCT EDITOR & PRICING CALCULATOR MODAL ==================== -->
+  <div id="productEditorModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4">
+    <div class="pixel-card w-full max-w-xl rounded-b-none sm:rounded-3xl p-6 sm:p-7 max-h-[94vh] overflow-y-auto space-y-5 shadow-2xl animate-in">
+      <div class="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-4">
+        <div>
+          <span class="text-xs font-bold text-pinkaccent-500">ຈັດການແພັກເກັດສິນຄ້າ</span>
+          <h2 id="productEditorTitle" class="text-lg sm:text-xl font-extrabold">ເພີ່ມແພັກເກັດຫຼຽນໃໝ່</h2>
+        </div>
+        <button onclick="closeProductEditorModal()" class="btn-press w-9 h-9 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="productEditorForm" onsubmit="saveProductFromModal(event)" class="space-y-4">
+        <input type="hidden" id="editProductMode" value="create" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">ລະຫັດສິນຄ້າ (Product ID)</label>
+            <input type="text" id="editProductId" required maxlength="40" placeholder="ຕົວຢ່າງ: coin_500" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 font-mono text-sm focus:outline-none focus:border-pinkaccent-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">ຈຳນວນຫຼຽນ (TikTok Coins) <span class="text-pinkaccent-500">*</span></label>
+            <input type="number" id="editCoinAmount" required min="1" step="1" placeholder="ຕົວຢ່າງ: 500" oninput="autoSuggestProductId()" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+          </div>
+        </div>
+
+        <!-- Integrated Cost & Selling Price Calculator -->
+        <div class="p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-pinkaccent-500">ຄຳນວນລາຄາຂາຍຈາກຕົ້ນທຶນ THB</span>
+            <span id="modalFormulaHint" class="text-[11px] font-mono text-[var(--text-secondary)]">× 680 × 1.01 × 1.10</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold mb-1">ຕົ້ນທຶນເງິນບາດ (THB)</label>
+              <input type="number" id="editCostTHB" step="0.01" min="0" value="0" oninput="recalcModalProductPricing()" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-black/10 dark:border-white/15 font-display font-bold text-sm focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">ລາຄາຂາຍຈິງ (LAK) <span class="text-pinkaccent-500">*</span></label>
+              <input type="number" id="editSellingPriceLAK" required min="100" step="1" oninput="updateModalProfitPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-pinkaccent-500/40 font-display font-extrabold text-sm text-pinkaccent-500 focus:outline-none focus:border-pinkaccent-500" />
+            </div>
+          </div>
+
+          <!-- Calculated Summary & Rounding Helpers -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">
+            <span>ຕົ້ນທຶນລວມ: <strong id="modalTotalCostLAK" class="font-display">0 LAK</strong></span>
+            <span>ລາຄາເປົ້າໝາຍ: <strong id="modalTargetPriceLAK" class="font-display text-pinkaccent-500">0 LAK</strong></span>
+            <span>ກຳໄລສຸດທິ: <strong id="modalNetProfitLAK" class="font-display text-emerald-500">0 LAK</strong></span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button type="button" onclick="applyModalPricePreset('exact')" class="btn-press px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-pinkaccent-500 hover:text-white text-[11px] font-bold">
+              ໃຊ້ລາຄາເປົ້າໝາຍ
+            </button>
+            <button type="button" onclick="applyModalPricePreset('round500')" class="btn-press px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-pinkaccent-500 hover:text-white text-[11px] font-bold">
+              ປັດຂຶ້ນ 500 LAK
+            </button>
+            <button type="button" onclick="applyModalPricePreset('round1000')" class="btn-press px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-pinkaccent-500 hover:text-white text-[11px] font-bold">
+              ປັດຂຶ້ນ 1,000 LAK
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">ລາຍລະອຽດສິນຄ້າ (ສະແດງໃຫ້ລູກຄ້າເຫັນ)</label>
+          <input type="text" id="editProductDescription" maxlength="120" placeholder="ຕົວຢ່າງ: ຈັດສົ່ງໄວພາຍໃນ 5-15 ນາທີ ໃຊ້ສະເພາະ TikTok Username" class="w-full px-4 py-3 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/15 text-sm focus:outline-none focus:border-pinkaccent-500" />
+        </div>
+
+        <!-- Product Active / Inactive Toggle -->
+        <div class="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 flex items-center justify-between">
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold">ສະຖານະການເປີດຂາຍ (isActive)</p>
+            <p class="text-[11px] text-[var(--text-secondary)]">ເປີດ = ສະແດງໜ້າຮ້ານ | ປິດ = ເຊື່ອງຈາກໜ້າຮ້ານ ແລະ ງົດຮັບອໍເດີ</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="editProductIsActive" checked class="w-5 h-5 accent-pinkaccent-500 rounded cursor-pointer" />
+            <span id="editProductIsActiveLabel" class="text-xs font-extrabold text-emerald-500">ເປີດຂາຍ</span>
+          </label>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button type="button" onclick="closeProductEditorModal()" class="btn-press flex-1 py-3.5 rounded-2xl bg-black/5 dark:bg-white/10 font-bold text-sm">
+            ຍົກເລີກ
+          </button>
+          <button type="submit" id="saveProductBtn" class="btn-press flex-[2] py-3.5 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white font-bold text-sm shadow-pink-glow">
+            ບັນທຶກຂໍ້ມູນສິນຄ້າ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: CUSTOM CONFIRMATION DIALOG ==================== -->
+  <div id="confirmActionModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 p-4">
+    <div class="pixel-card w-full max-w-md p-6 space-y-4 shadow-2xl animate-in">
+      <h3 id="confirmModalTitle" class="text-base sm:text-lg font-extrabold">ຢືນຢັນການດຳເນີນການ</h3>
+      <p id="confirmModalMessage" class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">-</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeConfirmActionModal()" class="btn-press px-4 py-2.5 rounded-2xl bg-black/5 dark:bg-white/10 text-xs font-bold">
+          ຍົກເລີກ
+        </button>
+        <button type="button" id="confirmModalExecuteBtn" class="btn-press px-5 py-2.5 rounded-2xl bg-pinkaccent-500 text-white text-xs font-bold shadow-pink-glow">
+          ຢືນຢັນ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: FIREBASE CONFIG SETUP (IF API KEY NOT YET SET) ==================== -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="pixel-card w-full max-w-lg p-6 sm:p-7 space-y-4 shadow-2xl animate-in">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold">ຕັ້ງຄ່າການເຊື່ອມຕໍ່ Firebase (my-money-6e7b9)</h2>
+        <button onclick="closeConfigModal()" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+        ວາງຂໍ້ມູນ <code class="font-mono text-pinkaccent-500">firebaseConfig</code> ຈາກ Firebase Console ຂອງໂປຣເຈັກ <strong>my-money-6e7b9</strong> ເພື່ອເປີດໃຊ້ງານ Google Login, Firestore ແລະ Firebase Storage ຈິງ:
+      </p>
+      <textarea id="firebaseConfigInput" rows="7" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "my-money-6e7b9.firebaseapp.com",
+  "projectId": "my-money-6e7b9",
+  "storageBucket": "my-money-6e7b9.firebasestorage.app",
+  "messagingSenderId": "...",
+  "appId": "..."
+}' class="w-full p-3.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/15 font-mono text-xs focus:outline-none focus:border-pinkaccent-500"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfigModal()" class="px-4 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-bold">ປິດ</button>
+        <button onclick="saveFirebaseConfigFromModal()" class="px-5 py-2.5 rounded-xl bg-pinkaccent-500 text-white text-xs font-bold shadow-pink-glow">ບັນທຶກ ແລະ ເຊື່ອມຕໍ່</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: IOS PWA INSTALL INSTRUCTIONS ==================== -->
+  <div id="iosInstallModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 p-4">
+    <div class="pixel-card w-full max-w-md p-6 space-y-4 shadow-2xl animate-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">ວິທີຕິດຕັ້ງແອັບລົງໜ້າຈໍຫຼັກ (iPhone / iPad)</h3>
+        <button onclick="document.getElementById('iosInstallModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ol class="space-y-2.5 text-xs sm:text-sm text-[var(--text-secondary)] list-decimal list-inside">
+        <li>ເປີດເວັບໄຊນີ້ຜ່ານໂປຣແກຣມ <strong>Safari</strong></li>
+        <li>ກົດປຸ່ມ <strong>ແບ່ງປັນ (Share)</strong> ທີ່ແຖບດ້ານລຸ່ມຂອງໜ້າຈໍ</li>
+        <li>ເລື່ອນລົງ ແລະ ເລືອກ <strong>"ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ" (Add to Home Screen)</strong></li>
+        <li>ກົດ <strong>"ເພີ່ມ" (Add)</strong> ທີ່ມຸມຂວາເທິງ</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
+
+  <!-- ==================== APPLICATION LOGIC & FIREBASE v11 MODULAR SDK ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+    import { getAnalytics, isSupported as isAnalyticsSupported } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      where,
+      orderBy,
+      serverTimestamp,
+      onSnapshot
+    } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+    import {
+      getStorage,
+      ref as storageRef,
+      uploadBytesResumable,
+      getDownloadURL
+    } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js';
+
+    // =========================================================================
+    // 1. FIREBASE CONFIGURATION (Project: my-money-6e7b9)
+    // =========================================================================
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAYrY63mwk--NTq6TZ5ZrsuNZtBIO3z62I",
+      authDomain: "my-money-6e7b9.firebaseapp.com",
+      databaseURL: "https://my-money-6e7b9-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "my-money-6e7b9",
+      storageBucket: "my-money-6e7b9.firebasestorage.app",
+      messagingSenderId: "167022981490",
+      appId: "1:167022981490:web:8370d181ddc14b3ff0adeb",
+      measurementId: "G-2FSBL2P3V0"
+    };
+
+    // Bootstrap primary store owner email (can add unlimited Owners, Admins, Product Managers in Firestore)
+    const BOOTSTRAP_OWNER_EMAIL = 'alex889100@gmail.com';
+
+    function getActiveFirebaseConfig() {
+      try {
+        const saved = localStorage.getItem('lcs_firebase_config_my_money_6e7b9');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.apiKey) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    const firebaseConfig = getActiveFirebaseConfig();
+    let app = null;
+    let analytics = null;
+    let auth = null;
+    let db = null;
+    let storage = null;
+    let isFirebaseReady = false;
+
+    if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        storage = getStorage(app);
+        isFirebaseReady = true;
+
+        isAnalyticsSupported().then((supported) => {
+          if (supported) {
+            analytics = getAnalytics(app);
+          }
+        }).catch(() => {});
+      } catch (err) {
+        console.error('Firebase initialization error:', err);
+      }
+    } else {
+      document.getElementById('configWarningBanner').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 2. ENCAPSULATED APPLICATION STATE (Protected from casual global tampering)
+    // =========================================================================
+    const INITIAL_PRODUCTS = [
+      { productId: 'coin_5', coinAmount: 5, costTHB: 2.65, sellingPriceLAK: 2000, description: '', isActive: true },
+      { productId: 'coin_10', coinAmount: 10, costTHB: 5.30, sellingPriceLAK: 4000, description: '', isActive: true },
+      { productId: 'coin_20', coinAmount: 20, costTHB: 10.60, sellingPriceLAK: 8000, description: '', isActive: true },
+      { productId: 'coin_40', coinAmount: 40, costTHB: 21.20, sellingPriceLAK: 16000, description: '', isActive: true },
+      { productId: 'coin_60', coinAmount: 60, costTHB: 31.20, sellingPriceLAK: 23500, description: '', isActive: true },
+      { productId: 'coin_139', coinAmount: 139, costTHB: 72.30, sellingPriceLAK: 54500, description: '', isActive: true },
+      { productId: 'coin_210', coinAmount: 210, costTHB: 109.40, sellingPriceLAK: 82500, description: '', isActive: true },
+      { productId: 'coin_350', coinAmount: 350, costTHB: 185.00, sellingPriceLAK: 140000, description: '', isActive: true }
+    ];
+
+    let storeSettings = {
+      bankAccountName: 'ALEX XAYYASENG MR',
+      bankAccountNumber: '0451251538943',
+      isStoreOpen: true,
+      storeNotice: '',
+      exchangeRateTHBtoLAK: 680,
+      feePercent: 1,
+      profitPercent: 10
+    };
+
+    let productsList = [...INITIAL_PRODUCTS];
+    let hasFirestoreProductsDocs = false;
+    let currentUser = null;
+    let currentUserRole = null; // 'owner' | 'admin' | 'product_manager' | null
+    let userOrders = [];
+    let allStoreOrders = [];
+    let staffRolesList = [];
+    let selectedProduct = null;
+    let activeOrderDetail = null;
+    let selectedSlipFile = null;
+    let isSubmittingOrder = false;
+    let isUploadingSlip = false;
+    let pendingConfirmCallback = null;
+
+    let unsubscribeProducts = null;
+    let unsubscribeSettings = null;
+    let unsubscribeOrders = null;
+    let unsubscribeAdminOrders = null;
+    let unsubscribeStaffRoles = null;
+
+    // =========================================================================
+    // 3. UTILITIES (Formatting, Toasts, Theme, Offline Cache)
+    // =========================================================================
+    function formatLAK(amount) {
+      return Number(amount || 0).toLocaleString('en-US') + ' LAK';
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.showToast = function(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        warning: 'bg-amber-500 text-matte-950',
+        info: 'bg-matte-800 text-white border border-white/10'
+      };
+      el.className = `${colors[type] || colors.info} pointer-events-auto px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl animate-in text-center w-full`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    };
+
+    window.copyText = async function(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg || 'ຄັດລອກຂໍ້ມູນສຳເລັດແລ້ວ', 'success');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(successMsg || 'ຄັດລອກຂໍ້ມູນສຳເລັດແລ້ວ', 'success');
+      }
+    };
+
+    window.copyBankNumber = function() {
+      copyText(storeSettings.bankAccountNumber, 'ຄັດລອກເລກບັນຊີສຳເລັດແລ້ວ');
+    };
+
+    window.copyCodeBlock = function(elementId, msg) {
+      const el = document.getElementById(elementId);
+      if (el) copyText(el.textContent, msg);
+    };
+
+    window.toggleTheme = function() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('lcs_theme', isDark ? 'dark' : 'light');
+      document.getElementById('metaThemeColor').setAttribute('content', isDark ? '#0B0B0F' : '#F5F5F8');
+    };
+
+    function initTheme() {
+      const saved = localStorage.getItem('lcs_theme');
+      const html = document.documentElement;
+      if (saved === 'light') {
+        html.classList.remove('dark');
+        document.getElementById('metaThemeColor').setAttribute('content', '#F5F5F8');
+      } else {
+        html.classList.add('dark');
+        document.getElementById('metaThemeColor').setAttribute('content', '#0B0B0F');
+      }
+    }
+
+    function updateOnlineStatus() {
+      const banner = document.getElementById('offlineBanner');
+      if (!navigator.onLine) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    window.addEventListener('online', () => {
+      updateOnlineStatus();
+      showToast('ເຊື່ອມຕໍ່ອິນເຕີເນັດສຳເລັດແລ້ວ', 'success');
+    });
+    window.addEventListener('offline', () => {
+      updateOnlineStatus();
+      showToast('ຂາດການເຊື່ອມຕໍ່ອິນເຕີເນັດ — ເຂົ້າສູ່ໂໝດອອບລາຍ', 'warning');
+    });
+
+    // =========================================================================
+    // 4. VIEW NAVIGATION & ROLE PERMISSIONS HELPERS
+    // =========================================================================
+    function canManageProducts() {
+      return currentUserRole === 'owner' || currentUserRole === 'product_manager';
+    }
+
+    function canManageOrders() {
+      return currentUserRole === 'owner' || currentUserRole === 'admin';
+    }
+
+    function isOwnerRole() {
+      return currentUserRole === 'owner';
+    }
+
+    window.switchView = function(viewName) {
+      if (viewName === 'admin' && !currentUserRole) {
+        showToast('ທ່ານບໍ່ມີສິດເຂົ້າເຖິງໜ້າຈັດການຮ້ານຄ້າ', 'error');
+        viewName = 'store';
+      }
+
+      const views = ['store', 'orders', 'terms', 'contact', 'admin'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isActive = btn.dataset.nav === viewName;
+        if (btn.dataset.nav === 'admin') {
+          if (isActive) {
+            btn.className = 'nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-pinkaccent-500 text-white';
+          } else if (currentUserRole) {
+            btn.className = 'nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-pinkaccent-500/10 text-pinkaccent-500 border border-pinkaccent-500/30';
+          }
+          return;
+        }
+        if (isActive) {
+          btn.className = 'nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-pinkaccent-500 text-white';
+        } else {
+          btn.className = 'nav-pill btn-press px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-black/5 dark:bg-white/5 text-[var(--text-secondary)]';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.switchAdminSubTab = function(tabName) {
+      const allowed = {
+        products: canManageProducts(),
+        orders: canManageOrders(),
+        settings: isOwnerRole(),
+        roles: isOwnerRole(),
+        security: isOwnerRole()
+      };
+      if (!allowed[tabName]) return;
+
+      ['products', 'orders', 'settings', 'roles', 'security'].forEach(t => {
+        const panel = document.getElementById(`adminSub-${t}`);
+        const btn = document.getElementById(`adminTabBtn-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+        if (btn && allowed[t]) {
+          btn.className = t === tabName
+            ? 'admin-subtab btn-press px-3.5 py-2 rounded-xl text-xs font-bold bg-pinkaccent-500 text-white'
+            : 'admin-subtab btn-press px-3.5 py-2 rounded-xl text-xs font-bold bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]';
+        }
+      });
+    };
+
+    // =========================================================================
+    // 5. REAL-TIME STOREFRONT PRODUCTS & SETTINGS SYNC (Firestore + Cache)
+    // =========================================================================
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+
+      // Customers ONLY see active products (isActive === true)
+      const visibleProducts = productsList.filter(item => item.isActive === true);
+      const storeOpen = storeSettings.isStoreOpen !== false;
+
+      if (visibleProducts.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full pixel-card p-8 text-center space-y-2">
+            <p class="text-base font-extrabold">ຂະນະນີ້ຍັງບໍ່ມີແພັກເກັດສິນຄ້າທີ່ເປີດຂາຍ</p>
+            <p class="text-xs text-[var(--text-secondary)]">ກະລຸນາກວດສອບໃໝ່ພາຍຫຼັງ ຫຼື ຕິດຕໍ່ຮ້ານຄ້າໂດຍກົງ</p>
+          </div>
+        `;
+        return;
+      }
+
+      visibleProducts.forEach(item => {
+        const canBuy = item.isActive === true && storeOpen;
+        const card = document.createElement('div');
+        card.className = `pixel-card p-4 sm:p-5 flex flex-col justify-between gap-4 relative overflow-hidden ${!canBuy ? 'opacity-70' : ''}`;
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${canBuy ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">
+                <span class="w-1.5 h-1.5 rounded-full ${canBuy ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+                ${canBuy ? 'ພ້ອມໃຫ້ບໍລິການ' : 'ຮ້ານປິດຊົ່ວຄາວ'}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-1">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/20 to-pinkaccent-500/20 border border-pinkaccent-500/25 flex items-center justify-center text-pinkaccent-500 shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-display font-extrabold text-xl sm:text-2xl leading-none">${Number(item.coinAmount).toLocaleString('en-US')}</p>
+                <p class="text-xs font-semibold text-[var(--text-secondary)] mt-1">TikTok Coins</p>
+              </div>
+            </div>
+
+            ${item.description ? `<p class="text-[11px] text-[var(--text-secondary)] line-clamp-2 leading-relaxed">${escapeHTML(item.description)}</p>` : ''}
+          </div>
+
+          <div class="space-y-3 pt-2 border-t border-black/5 dark:border-white/5">
+            <div>
+              <p class="text-[11px] text-[var(--text-secondary)]">ລາຄາຂາຍ</p>
+              <p class="font-display font-extrabold text-base sm:text-lg text-pinkaccent-500">${formatLAK(item.sellingPriceLAK)}</p>
+            </div>
+
+            <button
+              type="button"
+              ${!canBuy ? 'disabled' : ''}
+              onclick="initiateOrder('${escapeHTML(item.productId)}')"
+              class="btn-press w-full py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 ${
+                canBuy
+                  ? 'bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white shadow-pink-glow'
+                  : 'bg-black/10 dark:bg-white/10 text-[var(--text-secondary)] cursor-not-allowed'
+              }">
+              <span>${canBuy ? 'ສັ່ງຊື້ຕອນນີ້' : 'ຮ້ານປິດຊົ່ວຄາວ'}</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function applyStoreSettingsUI() {
+      document.getElementById('previewBankName').textContent = storeSettings.bankAccountName;
+      document.getElementById('previewBankNumber').textContent = storeSettings.bankAccountNumber;
+      document.getElementById('detailBankName').textContent = storeSettings.bankAccountName;
+      document.getElementById('detailBankNumber').textContent = storeSettings.bankAccountNumber;
+
+      const dot = document.getElementById('storeStatusDot');
+      const txt = document.getElementById('storeStatusText');
+      const closedBanner = document.getElementById('storeClosedBanner');
+      const closedMsg = document.getElementById('storeClosedMessage');
+
+      if (storeSettings.isStoreOpen !== false) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        txt.textContent = 'ສະຖານະຮ້ານ: ພ້ອມໃຫ້ບໍລິການ';
+        closedBanner.classList.add('hidden');
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        txt.textContent = 'ສະຖານະຮ້ານ: ປິດໃຫ້ບໍລິການຊົ່ວຄາວ';
+        closedBanner.classList.remove('hidden');
+        closedMsg.textContent = storeSettings.storeNotice
+          ? storeSettings.storeNotice
+          : 'ຂະນະນີ້ຮ້ານກຳລັງປິດປັບປຸງລະບົບຊົ່ວຄາວ ຍັງບໍ່ສາມາດສ້າງຄຳສັ່ງຊື້ໃໝ່ໄດ້ໃນເວລານີ້ ກະລຸນາກັບມາໃໝ່ພາຍຫຼັງ.';
+      }
+
+      // Sync quick calculator & settings form inputs
+      syncPricingSettingsToAdminUI();
+      renderProducts();
+      if (canManageProducts()) {
+        renderAdminProductsList();
+      }
+    }
+
+    function subscribeStoreData() {
+      // Load cached products/settings for fast initial render
+      try {
+        const cachedProducts = localStorage.getItem('lcs_cached_products');
+        if (cachedProducts) {
+          const parsed = JSON.parse(cachedProducts);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            productsList = parsed.map(p => Object.freeze(p));
+          }
+        }
+        const cachedSettings = localStorage.getItem('lcs_cached_settings');
+        if (cachedSettings) {
+          storeSettings = { ...storeSettings, ...JSON.parse(cachedSettings) };
+        }
+      } catch (e) {}
+
+      applyStoreSettingsUI();
+
+      if (!isFirebaseReady) return;
+
+      // 1. Real-time listener on settings/storeConfig
+      if (unsubscribeSettings) unsubscribeSettings();
+      unsubscribeSettings = onSnapshot(doc(db, 'settings', 'storeConfig'), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          storeSettings = {
+            bankAccountName: data.bankAccountName || 'ALEX XAYYASENG MR',
+            bankAccountNumber: data.bankAccountNumber || '0451251538943',
+            isStoreOpen: data.isStoreOpen !== false,
+            storeNotice: data.storeNotice || '',
+            exchangeRateTHBtoLAK: Number(data.exchangeRateTHBtoLAK) > 0 ? Number(data.exchangeRateTHBtoLAK) : 680,
+            feePercent: Number(data.feePercent) >= 0 ? Number(data.feePercent) : 1,
+            profitPercent: Number(data.profitPercent) >= 0 ? Number(data.profitPercent) : 10
+          };
+          localStorage.setItem('lcs_cached_settings', JSON.stringify(storeSettings));
+          applyStoreSettingsUI();
+        }
+      }, (err) => {
+        console.warn('Settings real-time listener note:', err.message);
+      });
+
+      // 2. Real-time listener on products collection
+      if (unsubscribeProducts) unsubscribeProducts();
+      unsubscribeProducts = onSnapshot(collection(db, 'products'), (snap) => {
+        if (!snap.empty) {
+          hasFirestoreProductsDocs = true;
+          const fetched = [];
+          snap.forEach(d => {
+            const p = d.data();
+            fetched.push(Object.freeze({
+              productId: p.productId || d.id,
+              coinAmount: Number(p.coinAmount || 0),
+              costTHB: Number(p.costTHB || 0),
+              sellingPriceLAK: Number(p.sellingPriceLAK || 0),
+              description: String(p.description || ''),
+              isActive: p.isActive !== false
+            }));
+          });
+          fetched.sort((a, b) => a.coinAmount - b.coinAmount);
+          productsList = fetched;
+          localStorage.setItem('lcs_cached_products', JSON.stringify(productsList));
+        } else {
+          hasFirestoreProductsDocs = false;
+          productsList = INITIAL_PRODUCTS.map(p => Object.freeze({ ...p }));
+        }
+        renderProducts();
+        if (canManageProducts()) {
+          renderAdminProductsList();
+        }
+      }, (err) => {
+        console.warn('Products real-time listener note:', err.message);
+      });
+    }
+
+    // =========================================================================
+    // 6. GOOGLE AUTHENTICATION & MULTI-ADMIN ROLE RESOLUTION
+    // =========================================================================
+    window.handleGoogleLogin = async function() {
+      if (!navigator.onLine) {
+        showToast('ກະລຸນາເຊື່ອມຕໍ່ອິນເຕີເນັດກ່ອນເຂົ້າສູ່ລະບົບ', 'warning');
+        return;
+      }
+      if (!isFirebaseReady) {
+        openConfigModal();
+        showToast('ກະລຸນາລະບຸຄ່າ Firebase Configuration ຂອງ my-money-6e7b9 ກ່ອນ', 'warning');
+        return;
+      }
+
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+
+      try {
+        await signInWithPopup(auth, provider);
+        showToast('ເຂົ້າສູ່ລະບົບດ້ວຍ Google ສຳເລັດແລ້ວ', 'success');
+      } catch (error) {
+        if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
+          await signInWithRedirect(auth, provider);
+        } else if (error.code !== 'auth/popup-closed-by-user') {
+          console.error('Google Sign-In Error:', error);
+          showToast('ເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ: ' + error.message, 'error');
+        }
+      }
+    };
+
+    window.handleLogout = async function() {
+      if (!auth) return;
+      try {
+        if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+        if (unsubscribeAdminOrders) { unsubscribeAdminOrders(); unsubscribeAdminOrders = null; }
+        if (unsubscribeStaffRoles) { unsubscribeStaffRoles(); unsubscribeStaffRoles = null; }
+        currentUserRole = null;
+        await signOut(auth);
+        switchView('store');
+        showToast('ອອກຈາກລະບົບສຳເລັດແລ້ວ', 'info');
+      } catch (e) {
+        showToast('ເກີດຂໍ້ຜິດພາດໃນການອອກຈາກລະບົບ', 'error');
+      }
+    };
+
+    function getRoleLabelLao(role) {
+      switch (role) {
+        case 'owner': return 'Owner (ເຈົ້າຂອງຮ້ານ)';
+        case 'admin': return 'Admin (ຜູ້ດູແລຄຳສັ່ງຊື້)';
+        case 'product_manager': return 'Product Manager (ຜູ້ຈັດການສິນຄ້າ)';
+        default: return 'ລູກຄ້າທົ່ວໄປ';
+      }
+    }
+
+    async function resolveUserAdminRole(user) {
+      if (!user || !isFirebaseReady) {
+        currentUserRole = null;
+        updateRoleUI();
+        return;
+      }
+
+      const emailLower = (user.email || '').trim().toLowerCase();
+      let resolvedRole = null;
+
+      try {
+        // 1. Check Firebase Custom Claims from ID Token (Server-verified)
+        const tokenResult = await user.getIdTokenResult(true);
+        const claimRole = tokenResult?.claims?.role;
+        if (['owner', 'admin', 'product_manager'].includes(claimRole)) {
+          resolvedRole = claimRole;
+        }
+
+        // 2. Check Firestore staff_roles/{emailLower} (Protected by Security Rules)
+        if (!resolvedRole && emailLower) {
+          const staffSnap = await getDoc(doc(db, 'staff_roles', emailLower));
+          if (staffSnap.exists()) {
+            const dbRole = staffSnap.data().role;
+            if (['owner', 'admin', 'product_manager'].includes(dbRole)) {
+              resolvedRole = dbRole;
+            }
+          }
+        }
+
+        // 3. Primary Owner bootstrap check
+        if (!resolvedRole && emailLower === BOOTSTRAP_OWNER_EMAIL) {
+          resolvedRole = 'owner';
+          // Ensure bootstrap owner record exists in staff_roles
+          await setDoc(doc(db, 'staff_roles', emailLower), {
+            email: emailLower,
+            displayName: user.displayName || 'Alex Xay (Owner)',
+            role: 'owner',
+            updatedAt: serverTimestamp()
+          }, { merge: true }).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('Role check note:', err.message);
+        if (emailLower === BOOTSTRAP_OWNER_EMAIL) {
+          resolvedRole = 'owner';
+        }
+      }
+
+      currentUserRole = resolvedRole;
+      updateRoleUI();
+    }
+
+    function updateRoleUI() {
+      const adminPill = document.getElementById('adminNavPill');
+      if (!currentUser || !currentUserRole) {
+        adminPill.classList.add('hidden');
+        adminPill.classList.remove('flex');
+        if (unsubscribeAdminOrders) { unsubscribeAdminOrders(); unsubscribeAdminOrders = null; }
+        if (unsubscribeStaffRoles) { unsubscribeStaffRoles(); unsubscribeStaffRoles = null; }
+        return;
+      }
+
+      adminPill.classList.remove('hidden');
+      adminPill.classList.add('flex');
+
+      document.getElementById('currentRoleBadge').textContent = getRoleLabelLao(currentUserRole);
+
+      const descMap = {
+        owner: 'ສິດ Owner: ຈັດການສິນຄ້າ, ລາຄາຂາຍ, ຕັ້ງຄ່າຮ້ານ, ກວດສອບຄຳສັ່ງຊື້ ແລະ ກຳນົດສິດຜູ້ດູແລໄດ້ທັງໝົດ',
+        admin: 'ສິດ Admin: ຈັດການຄຳສັ່ງຊື້, ກວດສອບສະລິບການໂອນເງິນ ແລະ ອັບເດດສະຖານະການຈັດສົ່ງຫຼຽນ',
+        product_manager: 'ສິດ Product Manager: ເພີ່ມແພັກເກັດ, ແກ້ໄຂຕົ້ນທຶນ/ລາຄາຂາຍ ແລະ ເປີດ-ປິດການຂາຍສິນຄ້າ'
+      };
+      document.getElementById('currentRolePermissionsDesc').textContent = descMap[currentUserRole] || '';
+
+      // Show/Hide sub-tabs according to role
+      const tabPerms = {
+        products: canManageProducts(),
+        orders: canManageOrders(),
+        settings: isOwnerRole(),
+        roles: isOwnerRole(),
+        security: isOwnerRole()
+      };
+
+      let firstAllowedTab = null;
+      Object.entries(tabPerms).forEach(([tabKey, isAllowed]) => {
+        const btn = document.getElementById(`adminTabBtn-${tabKey}`);
+        if (btn) {
+          btn.classList.toggle('hidden', !isAllowed);
+          if (isAllowed && !firstAllowedTab) firstAllowedTab = tabKey;
+        }
+      });
+
+      if (firstAllowedTab) {
+        switchAdminSubTab(firstAllowedTab);
+      }
+
+      if (canManageProducts()) {
+        renderAdminProductsList();
+        syncPricingSettingsToAdminUI();
+      }
+      if (canManageOrders()) {
+        subscribeAllOrdersForAdmin();
+      }
+      if (isOwnerRole()) {
+        subscribeStaffRoles();
+      }
+    }
+
+    function updateAuthUI(user) {
+      const headerArea = document.getElementById('headerAuthArea');
+      const ordersGate = document.getElementById('ordersLoginGate');
+      const ordersContainer = document.getElementById('ordersListContainer');
+      const refreshBtn = document.getElementById('refreshOrdersBtn');
+
+      if (user) {
+        headerArea.innerHTML = `
+          <div class="flex items-center gap-2 bg-black/5 dark:bg-white/10 pl-3 pr-1.5 py-1 rounded-full">
+            <div class="text-right hidden md:block">
+              <p class="text-xs font-bold leading-tight truncate max-w-[140px]">${escapeHTML(user.displayName || 'ລູກຄ້າ')}</p>
+              <p class="text-[10px] text-[var(--text-secondary)] truncate max-w-[140px]">${escapeHTML(user.email || '')}</p>
+            </div>
+            <button onclick="handleLogout()" title="ອອກຈາກລະບົບ" class="btn-press px-3 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500 text-rose-500 hover:text-white text-xs font-bold">
+              ອອກຈາກລະບົບ
+            </button>
+          </div>
+        `;
+        ordersGate.classList.add('hidden');
+        ordersContainer.classList.remove('hidden');
+        refreshBtn.classList.remove('hidden');
+        refreshBtn.classList.add('flex');
+      } else {
+        headerArea.innerHTML = `
+          <button onclick="handleGoogleLogin()" class="btn-press flex items-center gap-2 px-4 py-2.5 rounded-full bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs sm:text-sm font-semibold shadow-pink-glow">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+            </svg>
+            <span>ເຂົ້າສູ່ລະບົບ Google</span>
+          </button>
+        `;
+        ordersGate.classList.remove('hidden');
+        ordersContainer.classList.add('hidden');
+        refreshBtn.classList.add('hidden');
+        document.getElementById('orderBadgeCount').classList.add('hidden');
+      }
+    }
+
+    async function syncUserProfileToFirestore(user) {
+      if (!isFirebaseReady || !user) return;
+      try {
+        const userRef = doc(db, 'users', user.uid);
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            uid: user.uid,
+            displayName: user.displayName || '',
+            email: user.email || '',
+            phone: '',
+            createdAt: serverTimestamp()
+          }, { merge: true });
+        } else {
+          const data = snap.data();
+          if (data.phone && !document.getElementById('customerPhoneInput').value) {
+            document.getElementById('customerPhoneInput').value = data.phone;
+          }
+          await setDoc(userRef, {
+            uid: user.uid,
+            displayName: user.displayName || data.displayName || '',
+            email: user.email || data.email || ''
+          }, { merge: true });
+        }
+      } catch (e) {
+        console.warn('User profile sync note:', e.message);
+      }
+    }
+
+    if (isFirebaseReady) {
+      getRedirectResult(auth).catch(err => console.warn(err));
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        updateAuthUI(user);
+        if (user) {
+          await syncUserProfileToFirestore(user);
+          await resolveUserAdminRole(user);
+          subscribeUserOrders(user.uid);
+          if (selectedProduct) {
+            openCheckoutModal(selectedProduct);
+          }
+        } else {
+          currentUserRole = null;
+          updateRoleUI();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. ORDER CREATION FLOW (Strict Active Product & Server Price Validation)
+    // =========================================================================
+    window.initiateOrder = function(productId) {
+      if (!navigator.onLine) {
+        showToast('ບໍ່ສາມາດສັ່ງຊື້ໄດ້ໃນໂໝດອອບລາຍ ກະລຸນາເຊື່ອມຕໍ່ອິນເຕີເນັດ', 'warning');
+        return;
+      }
+      if (storeSettings.isStoreOpen === false) {
+        showToast('ຂະນະນີ້ຮ້ານປິດໃຫ້ບໍລິການຊົ່ວຄາວ ຍັງບໍ່ສາມາດສັ່ງຊື້ໄດ້', 'warning');
+        return;
+      }
+      const product = productsList.find(p => p.productId === productId);
+      if (!product || product.isActive !== true) {
+        showToast('ແພັກເກັດສິນຄ້ານີ້ປິດການຂາຍແລ້ວ ບໍ່ສາມາດສັ່ງຊື້ໄດ້', 'error');
+        return;
+      }
+
+      selectedProduct = product;
+      if (!currentUser) {
+        showToast('ກະລຸນາເຂົ້າສູ່ລະບົບດ້ວຍ Google ກ່ອນສັ່ງຊື້', 'info');
+        handleGoogleLogin();
+        return;
+      }
+      openCheckoutModal(product);
+    };
+
+    function openCheckoutModal(product) {
+      if (storeSettings.isStoreOpen === false || !product || product.isActive !== true) {
+        selectedProduct = null;
+        showToast('ແພັກເກັດນີ້ບໍ່ພ້ອມໃຫ້ບໍລິການແລ້ວ', 'error');
+        return;
+      }
+      selectedProduct = product;
+      document.getElementById('checkoutCoinAmount').textContent = `${Number(product.coinAmount).toLocaleString('en-US')} TikTok Coins`;
+      document.getElementById('checkoutPriceLAK').textContent = formatLAK(product.sellingPriceLAK);
+      const descEl = document.getElementById('checkoutProductDesc');
+      if (product.description) {
+        descEl.textContent = product.description;
+        descEl.classList.remove('hidden');
+      } else {
+        descEl.classList.add('hidden');
+      }
+      document.getElementById('checkoutEmailInput').value = currentUser?.email || '';
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    window.closeCheckoutModal = function() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      selectedProduct = null;
+    };
+
+    function generateUniqueOrderId() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const rand = crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+      return `LCS-${y}${m}${d}-${rand}`;
+    }
+
+    window.submitOrder = async function(e) {
+      e.preventDefault();
+      if (isSubmittingOrder) return;
+
+      if (!navigator.onLine) {
+        showToast('ຂາດການເຊື່ອມຕໍ່ອິນເຕີເນັດ ກະລຸນາລອງໃໝ່ອີກຄັ້ງ', 'error');
+        return;
+      }
+      if (!isFirebaseReady || !currentUser || !selectedProduct) {
+        showToast('ກະລຸນາເຂົ້າສູ່ລະບົບ ແລະ ເລືອກແພັກເກັດກ່ອນ', 'error');
+        return;
+      }
+
+      const tiktokUsername = document.getElementById('tiktokUsernameInput').value.trim();
+      const customerPhone = document.getElementById('customerPhoneInput').value.trim();
+
+      if (!tiktokUsername || tiktokUsername.length < 2) {
+        showToast('ກະລຸນາປ້ອນ TikTok Username ຫຼື TikTok User ID ໃຫ້ຖືກຕ້ອງ', 'warning');
+        return;
+      }
+      if (!customerPhone || customerPhone.length < 7) {
+        showToast('ກະລຸນາປ້ອນເບີໂທລະສັບຕິດຕໍ່ໃຫ້ຖືກຕ້ອງ', 'warning');
+        return;
+      }
+
+      isSubmittingOrder = true;
+      const btn = document.getElementById('confirmOrderBtn');
+      const origHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span>ກຳລັງກວດສອບສິນຄ້າ ແລະ ສ້າງຄຳສັ່ງຊື້...</span>`;
+
+      try {
+        // SERVER-SIDE VERIFICATION BEFORE ORDER CREATION:
+        // Re-fetch live storeConfig & product doc directly from Firestore (anti-DevTools tampering)
+        const [liveStoreSnap, liveProductSnap] = await Promise.all([
+          getDoc(doc(db, 'settings', 'storeConfig')),
+          getDoc(doc(db, 'products', selectedProduct.productId))
+        ]);
+
+        if (liveStoreSnap.exists() && liveStoreSnap.data().isStoreOpen === false) {
+          throw new Error('ຂະນະນີ້ຮ້ານປິດໃຫ້ບໍລິການຊົ່ວຄາວ ບໍ່ສາມາດສ້າງຄຳສັ່ງຊື້ໄດ້');
+        }
+
+        let verifiedCoinAmount = selectedProduct.coinAmount;
+        let verifiedSellingPriceLAK = selectedProduct.sellingPriceLAK;
+
+        if (liveProductSnap.exists()) {
+          const liveProd = liveProductSnap.data();
+          if (liveProd.isActive !== true) {
+            throw new Error('ແພັກເກັດສິນຄ້ານີ້ຖືກປິດການຂາຍແລ້ວ ບໍ່ສາມາດສັ່ງຊື້ໄດ້');
+          }
+          verifiedCoinAmount = Number(liveProd.coinAmount);
+          verifiedSellingPriceLAK = Number(liveProd.sellingPriceLAK);
+        } else if (hasFirestoreProductsDocs) {
+          throw new Error('ບໍ່ພົບຂໍ້ມູນແພັກເກັດສິນຄ້ານີ້ໃນລະບົບ');
+        }
+
+        const orderId = generateUniqueOrderId();
+        const orderRef = doc(db, 'orders', orderId);
+
+        const existing = await getDoc(orderRef);
+        if (existing.exists()) {
+          throw new Error('ລະຫັດຄຳສັ່ງຊື້ຊ້ຳ ກະລຸນາກົດຢືນຢັນອີກຄັ້ງ');
+        }
+
+        const nowISO = new Date().toISOString();
+        const orderData = {
+          orderId: orderId,
+          userId: currentUser.uid,
+          productId: selectedProduct.productId,
+          coinAmount: verifiedCoinAmount,
+          tiktokUsername: tiktokUsername,
+          customerEmail: currentUser.email,
+          customerPhone: customerPhone,
+          totalPriceLAK: verifiedSellingPriceLAK,
+          paymentStatus: 'unpaid',
+          orderStatus: 'ລໍຖ້າຊຳລະເງິນ',
+          paymentProofPath: '',
+          paymentProofUrl: '',
+          deliveryFiles: [],
+          statusHistory: [
+            {
+              status: 'ລໍຖ້າຊຳລະເງິນ',
+              actor: currentUser.email,
+              timestamp: nowISO
+            }
+          ],
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(orderRef, orderData);
+
+        await setDoc(doc(db, 'users', currentUser.uid), {
+          phone: customerPhone
+        }, { merge: true });
+
+        await setDoc(doc(db, 'notifications', `notif_${orderId}`), {
+          type: 'NEW_ORDER',
+          orderId: orderId,
+          userId: currentUser.uid,
+          customerEmail: currentUser.email,
+          coinAmount: verifiedCoinAmount,
+          totalPriceLAK: verifiedSellingPriceLAK,
+          message: `ມີຄຳສັ່ງຊື້ໃໝ່ ${orderId} (${verifiedCoinAmount} Coins)`,
+          isRead: false,
+          createdAt: serverTimestamp()
+        });
+
+        closeCheckoutModal();
+        showToast(`ສ້າງຄຳສັ່ງຊື້ ${orderId} ສຳເລັດແລ້ວ! ກະລຸນາໂອນເງິນ ແລະ ແນບສະລິບ`, 'success');
+
+        openOrderDetailModal({ ...orderData, createdAtLocal: nowISO });
+      } catch (err) {
+        console.error('Create order error:', err);
+        showToast('ບໍ່ສາມາດສ້າງຄຳສັ່ງຊື້ໄດ້: ' + err.message, 'error');
+      } finally {
+        isSubmittingOrder = false;
+        btn.disabled = false;
+        btn.innerHTML = origHTML;
+      }
+    };
+
+    // =========================================================================
+    // 8. ORDER HISTORY & REAL-TIME TRACKING (Preserves Historical Prices)
+    // =========================================================================
+    function subscribeUserOrders(uid) {
+      if (!isFirebaseReady || !uid) return;
+      if (unsubscribeOrders) unsubscribeOrders();
+
+      const q = query(
+        collection(db, 'orders'),
+        where('userId', '==', uid),
+        orderBy('createdAt', 'desc')
+      );
+
+      unsubscribeOrders = onSnapshot(q, (snapshot) => {
+        userOrders = [];
+        snapshot.forEach(docSnap => {
+          userOrders.push(docSnap.data());
+        });
+        renderOrdersList();
+
+        if (activeOrderDetail) {
+          const updated = userOrders.find(o => o.orderId === activeOrderDetail.orderId);
+          if (updated) {
+            renderOrderDetailModalContent(updated);
+          }
+        }
+      }, (err) => {
+        console.warn('Orders listener fallback (index check):', err.message);
+        const fallbackQ = query(collection(db, 'orders'), where('userId', '==', uid));
+        onSnapshot(fallbackQ, (snap) => {
+          userOrders = [];
+          snap.forEach(d => userOrders.push(d.data()));
+          userOrders.sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+            return tb - ta;
+          });
+          renderOrdersList();
+        });
+      });
+    }
+
+    window.loadUserOrders = function() {
+      if (currentUser) {
+        subscribeUserOrders(currentUser.uid);
+        showToast('ອັບເດດລາຍການຄຳສັ່ງຊື້ແລ້ວ', 'info');
+      }
+    };
+
+    function getStatusStyle(status) {
+      switch (status) {
+        case 'ລໍຖ້າຊຳລະເງິນ':
+          return { badge: 'bg-amber-500/15 text-amber-500 border-amber-500/30', label: 'ລໍຖ້າຊຳລະເງິນ' };
+        case 'ລໍຖ້າກວດສອບການຊຳລະເງິນ':
+          return { badge: 'bg-sky-500/15 text-sky-400 border-sky-500/30', label: 'ລໍຖ້າກວດສອບສະລິບ' };
+        case 'ກຳລັງດຳເນີນການ':
+          return { badge: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30', label: 'ກຳລັງດຳເນີນການເຕີມຫຼຽນ' };
+        case 'ເຕີມສຳເລັດ':
+          return { badge: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30', label: 'ເຕີມສຳເລັດ' };
+        case 'ບໍ່ສຳເລັດ':
+          return { badge: 'bg-rose-500/15 text-rose-500 border-rose-500/30', label: 'ບໍ່ສຳເລັດ' };
+        case 'ຍົກເລີກຄຳສັ່ງຊື້':
+          return { badge: 'bg-gray-500/15 text-gray-400 border-gray-500/30', label: 'ຍົກເລີກຄຳສັ່ງຊື້' };
+        case 'ຄືນເງິນ ຫຼື ລໍຖ້າຄືນເງິນ':
+          return { badge: 'bg-purple-500/15 text-purple-400 border-purple-500/30', label: 'ຄືນເງິນ ຫຼື ລໍຖ້າຄືນເງິນ' };
+        default:
+          return { badge: 'bg-pinkaccent-500/15 text-pinkaccent-500 border-pinkaccent-500/30', label: status || 'ລໍຖ້າດຳເນີນການ' };
+      }
+    }
+
+    function renderOrdersList() {
+      const container = document.getElementById('ordersListContainer');
+      const badge = document.getElementById('orderBadgeCount');
+
+      if (userOrders.length > 0) {
+        badge.textContent = userOrders.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (userOrders.length === 0) {
+        container.innerHTML = `
+          <div class="pixel-card p-8 text-center space-y-3">
+            <p class="text-base font-bold">ຍັງບໍ່ມີປະຫວັດຄຳສັ່ງຊື້</p>
+            <p class="text-xs text-[var(--text-secondary)]">ເລືອກແພັກເກັດ TikTok Coins ທີ່ໜ້າຫຼັກເພື່ອເລີ່ມຕົ້ນການສັ່ງຊື້ຄັ້ງທຳອິດ</p>
+            <button onclick="switchView('store')" class="btn-press px-5 py-3 rounded-2xl bg-pinkaccent-500 text-white text-xs font-bold shadow-pink-glow">
+              ໄປໜ້າເລືອກສິນຄ້າ
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      userOrders.forEach(order => {
+        const st = getStatusStyle(order.orderStatus);
+        const dateStr = order.createdAt?.toDate
+          ? order.createdAt.toDate().toLocaleString('lo-LA')
+          : (order.createdAtLocal ? new Date(order.createdAtLocal).toLocaleString('lo-LA') : '');
+
+        const card = document.createElement('div');
+        card.className = 'pixel-card p-5 space-y-4';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p class="font-display font-extrabold text-sm sm:text-base">${escapeHTML(order.orderId)}</p>
+              <p class="text-[11px] text-[var(--text-secondary)]">${escapeHTML(dateStr)}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold border ${st.badge}">
+              ${escapeHTML(order.orderStatus)}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-black/[0.02] dark:bg-white/[0.02] p-3.5 rounded-2xl">
+            <div>
+              <p class="text-[var(--text-secondary)]">ຈຳນວນຫຼຽນ</p>
+              <p class="font-display font-bold text-sm mt-0.5">${Number(order.coinAmount).toLocaleString('en-US')} Coins</p>
+            </div>
+            <div>
+              <p class="text-[var(--text-secondary)]">TikTok ປາຍທາງ</p>
+              <p class="font-bold text-sm text-pinkaccent-500 mt-0.5 truncate">${escapeHTML(order.tiktokUsername)}</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <p class="text-[var(--text-secondary)]">ຍອດຊຳລະ (ລາຄາຕອນສັ່ງຊື້)</p>
+              <p class="font-display font-extrabold text-sm mt-0.5">${formatLAK(order.totalPriceLAK)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] text-[var(--text-secondary)]">
+              ${order.paymentProofPath ? 'ແນບສະລິບແລ້ວ' : 'ຍັງບໍ່ໄດ້ແນບສະລິບ'}
+            </span>
+            <button onclick='openOrderDetailById("${escapeHTML(order.orderId)}")' class="btn-press px-4 py-2.5 rounded-2xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs font-bold">
+              ${order.orderStatus === 'ລໍຖ້າຊຳລະເງິນ' ? 'ຊຳລະເງິນ / ແນບສະລິບ' : 'ເບິ່ງລາຍລະອຽດ'}
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.openOrderDetailById = function(orderId) {
+      const order = userOrders.find(o => o.orderId === orderId);
+      if (order) openOrderDetailModal(order);
+    };
+
+    window.openOrderDetailModal = function(order) {
+      activeOrderDetail = order;
+      clearSelectedSlip();
+      renderOrderDetailModalContent(order);
+      const modal = document.getElementById('orderDetailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeOrderDetailModal = function() {
+      const modal = document.getElementById('orderDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeOrderDetail = null;
+      clearSelectedSlip();
+    };
+
+    function renderOrderDetailModalContent(order) {
+      activeOrderDetail = order;
+      const st = getStatusStyle(order.orderStatus);
+
+      document.getElementById('detailOrderId').textContent = `Order ID: ${order.orderId}`;
+      const statusBox = document.getElementById('detailStatusBox');
+      statusBox.className = `p-4 rounded-2xl border flex items-center justify-between gap-3 ${st.badge}`;
+      document.getElementById('detailOrderStatusText').textContent = order.orderStatus;
+      document.getElementById('detailPaymentBadge').textContent = order.paymentProofPath ? 'ສົ່ງສະລິບແລ້ວ' : 'ລໍຖ້າສະລິບ';
+
+      document.getElementById('detailCoinAmount').textContent = `${Number(order.coinAmount).toLocaleString('en-US')} TikTok Coins`;
+      document.getElementById('detailTiktokUser').textContent = order.tiktokUsername;
+      document.getElementById('detailEmail').textContent = order.customerEmail;
+      document.getElementById('detailPhone').textContent = order.customerPhone;
+      document.getElementById('detailTotalLAK').textContent = formatLAK(order.totalPriceLAK);
+      document.getElementById('detailExactAmountNote').textContent = formatLAK(order.totalPriceLAK);
+
+      const existingProofSection = document.getElementById('existingProofSection');
+      if (order.paymentProofUrl) {
+        existingProofSection.classList.remove('hidden');
+        document.getElementById('existingProofImg').src = order.paymentProofUrl;
+        document.getElementById('existingProofLink').href = order.paymentProofUrl;
+      } else {
+        existingProofSection.classList.add('hidden');
+      }
+
+      const canUploadSlip = ['ລໍຖ້າຊຳລະເງິນ', 'ລໍຖ້າກວດສອບການຊຳລະເງິນ'].includes(order.orderStatus);
+      document.getElementById('slipUploadSection').classList.toggle('hidden', !canUploadSlip);
+      document.getElementById('bankTransferSection').classList.toggle('hidden', !canUploadSlip);
+
+      const deliverySection = document.getElementById('adminDeliverySection');
+      const deliveryList = document.getElementById('adminDeliveryList');
+      if (Array.isArray(order.deliveryFiles) && order.deliveryFiles.length > 0) {
+        deliverySection.classList.remove('hidden');
+        deliveryList.innerHTML = order.deliveryFiles.map((f, idx) => `
+          <a href="${escapeHTML(f.url || '#')}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-bold text-emerald-500 hover:underline">
+            ເປີດເບິ່ງຫຼັກຖານການຈັດສົ່ງ #${idx + 1} (${escapeHTML(f.name || 'ໄຟລ໌ຢືນຢັນ')})
+          </a>
+        `).join('');
+      } else {
+        deliverySection.classList.add('hidden');
+      }
+
+      const timeline = document.getElementById('detailTimeline');
+      const history = Array.isArray(order.statusHistory) ? order.statusHistory : [];
+      if (history.length === 0) {
+        timeline.innerHTML = `<p class="text-[var(--text-secondary)]">ສ້າງຄຳສັ່ງຊື້ສຳເລັດ</p>`;
+      } else {
+        timeline.innerHTML = history.map(h => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.02]">
+            <span class="font-semibold">${escapeHTML(h.status)}</span>
+            <span class="text-[11px] text-[var(--text-secondary)]">${h.timestamp ? new Date(h.timestamp).toLocaleString('lo-LA') : ''}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 9. REAL PAYMENT SLIP UPLOAD TO FIREBASE STORAGE
+    // =========================================================================
+    const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    const MAX_SLIP_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+    window.handleSlipFileSelected = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      if (!ALLOWED_MIME_TYPES.includes(file.type)) {
+        showToast('ຮອງຮັບສະເພາະໄຟລ໌ຮູບພາບ JPG, JPEG, PNG ແລະ WebP ເທົ່ານັ້ນ', 'error');
+        event.target.value = '';
+        return;
+      }
+
+      if (file.size > MAX_SLIP_SIZE_BYTES) {
+        showToast('ຂະໜາດໄຟລ໌ໃຫຍ່ເກີນ 5MB ກະລຸນາເລືອກຮູບທີ່ມີຂະໜາດນ້ອຍກວ່າ', 'error');
+        event.target.value = '';
+        return;
+      }
+
+      selectedSlipFile = file;
+      document.getElementById('slipFileName').textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('slipPreviewImg').src = e.target.result;
+        document.getElementById('slipPreviewBox').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearSelectedSlip = function() {
+      selectedSlipFile = null;
+      const g = document.getElementById('slipGalleryInput');
+      const c = document.getElementById('slipCameraInput');
+      if (g) g.value = '';
+      if (c) c.value = '';
+      document.getElementById('slipPreviewBox').classList.add('hidden');
+      document.getElementById('uploadProgressWrapper').classList.add('hidden');
+      document.getElementById('uploadProgressBar').style.width = '0%';
+      document.getElementById('uploadProgressPercent').textContent = '0%';
+    };
+
+    window.uploadSlipToFirebase = async function() {
+      if (isUploadingSlip) return;
+      if (!navigator.onLine) {
+        showToast('ບໍ່ສາມາດອັບໂຫຼດໄດ້ໃນຂະນະອອບລາຍ ກະລຸນາເຊື່ອມຕໍ່ອິນເຕີເນັດ', 'error');
+        return;
+      }
+      if (!isFirebaseReady || !currentUser || !activeOrderDetail || !selectedSlipFile) {
+        showToast('ກະລຸນາເລືອກຮູບສະລິບກ່ອນກົດສົ່ງ', 'warning');
+        return;
+      }
+
+      isUploadingSlip = true;
+      const submitBtn = document.getElementById('uploadSlipSubmitBtn');
+      const progressWrapper = document.getElementById('uploadProgressWrapper');
+      const progressBar = document.getElementById('uploadProgressBar');
+      const progressPercent = document.getElementById('uploadProgressPercent');
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-60');
+      progressWrapper.classList.remove('hidden');
+
+      const orderId = activeOrderDetail.orderId;
+      const safeExt = selectedSlipFile.name.split('.').pop().toLowerCase() || 'jpg';
+      const storagePath = `orders/${orderId}/payment/${Date.now()}_${currentUser.uid}.${safeExt}`;
+      const fileRef = storageRef(storage, storagePath);
+
+      const metadata = {
+        contentType: selectedSlipFile.type,
+        customMetadata: {
+          orderId: orderId,
+          userId: currentUser.uid,
+          uploadedAt: new Date().toISOString()
+        }
+      };
+
+      const uploadTask = uploadBytesResumable(fileRef, selectedSlipFile, metadata);
+
+      uploadTask.on(
+        'state_changed',
+        (snapshot) => {
+          const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+          progressBar.style.width = `${pct}%`;
+          progressPercent.textContent = `${pct}%`;
+        },
+        (error) => {
+          console.error('Firebase Storage upload failed:', error);
+          isUploadingSlip = false;
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-60');
+          showToast('ອັບໂຫຼດສະລິບບໍ່ສຳເລັດ: ' + error.message, 'error');
+        },
+        async () => {
+          try {
+            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+            const nowISO = new Date().toISOString();
+
+            const prevHistory = Array.isArray(activeOrderDetail.statusHistory) ? activeOrderDetail.statusHistory : [];
+            const nextStatus = 'ລໍຖ້າກວດສອບການຊຳລະເງິນ';
+
+            await updateDoc(doc(db, 'orders', orderId), {
+              paymentProofPath: storagePath,
+              paymentProofUrl: downloadURL,
+              paymentStatus: 'pending_verification',
+              orderStatus: nextStatus,
+              statusHistory: [
+                ...prevHistory,
+                {
+                  status: nextStatus,
+                  actor: currentUser.email,
+                  timestamp: nowISO
+                }
+              ],
+              updatedAt: serverTimestamp()
+            });
+
+            const paymentId = `pay_${orderId}_${Date.now()}`;
+            await setDoc(doc(db, 'payments', paymentId), {
+              paymentId: paymentId,
+              orderId: orderId,
+              userId: currentUser.uid,
+              amountLAK: activeOrderDetail.totalPriceLAK,
+              proofPath: storagePath,
+              proofUrl: downloadURL,
+              verificationStatus: 'pending',
+              verifiedBy: null,
+              verifiedAt: null,
+              createdAt: serverTimestamp()
+            });
+
+            await setDoc(doc(db, 'notifications', `slip_${paymentId}`), {
+              type: 'PAYMENT_SLIP_UPLOADED',
+              orderId: orderId,
+              paymentId: paymentId,
+              userId: currentUser.uid,
+              message: `ລູກຄ້າແນບສະລິບສຳລັບຄຳສັ່ງຊື້ ${orderId}`,
+              isRead: false,
+              createdAt: serverTimestamp()
+            });
+
+            isUploadingSlip = false;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-60');
+            clearSelectedSlip();
+            showToast('ສົ່ງຫຼັກຖານການໂອນເງິນສຳເລັດ! ກະລຸນາລໍຖ້າຜູ້ດູແລກວດສອບ', 'success');
+          } catch (dbErr) {
+            console.error('Firestore update after upload failed:', dbErr);
+            isUploadingSlip = false;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-60');
+            showToast('ບັນທຶກຂໍ້ມູນສະລິບບໍ່ສຳເລັດ: ' + dbErr.message, 'error');
+          }
+        }
+      );
+    };
+
+    // =========================================================================
+    // 10. PRODUCT MANAGEMENT, PRICING CALCULATOR, STORE SETTINGS & RBAC
+    // =========================================================================
+    function syncPricingSettingsToAdminUI() {
+      const rate = storeSettings.exchangeRateTHBtoLAK || 680;
+      const fee = storeSettings.feePercent ?? 1;
+      const profit = storeSettings.profitPercent ?? 10;
+
+      document.getElementById('calcBadgeRate').textContent = rate;
+      document.getElementById('calcBadgeFee').textContent = `${fee}%`;
+      document.getElementById('calcBadgeProfit').textContent = `${profit}%`;
+
+      document.getElementById('quickCalcRate').value = rate;
+      document.getElementById('quickCalcFee').value = fee;
+      document.getElementById('quickCalcProfit').value = profit;
+      runQuickCalculator();
+
+      // Store settings form fields
+      const openCheckbox = document.getElementById('settingIsStoreOpen');
+      const openLabel = document.getElementById('settingIsStoreOpenLabel');
+      openCheckbox.checked = storeSettings.isStoreOpen !== false;
+      openLabel.textContent = openCheckbox.checked ? 'ເປີດຮ້ານປົກກະຕິ' : 'ປິດຮ້ານຊົ່ວຄາວ';
+      openLabel.className = openCheckbox.checked
+        ? 'text-xs sm:text-sm font-extrabold text-emerald-500'
+        : 'text-xs sm:text-sm font-extrabold text-rose-500';
+
+      document.getElementById('settingStoreNotice').value = storeSettings.storeNotice || '';
+      document.getElementById('settingExchangeRate').value = rate;
+      document.getElementById('settingFeePercent').value = fee;
+      document.getElementById('settingProfitPercent').value = profit;
+      document.getElementById('settingBankName').value = storeSettings.bankAccountName || '';
+      document.getElementById('settingBankNumber').value = storeSettings.bankAccountNumber || '';
+    }
+
+    document.getElementById('settingIsStoreOpen')?.addEventListener('change', (e) => {
+      const openLabel = document.getElementById('settingIsStoreOpenLabel');
+      openLabel.textContent = e.target.checked ? 'ເປີດຮ້ານປົກກະຕິ' : 'ປິດຮ້ານຊົ່ວຄາວ';
+      openLabel.className = e.target.checked
+        ? 'text-xs sm:text-sm font-extrabold text-emerald-500'
+        : 'text-xs sm:text-sm font-extrabold text-rose-500';
+    });
+
+    document.getElementById('editProductIsActive')?.addEventListener('change', (e) => {
+      const lbl = document.getElementById('editProductIsActiveLabel');
+      lbl.textContent = e.target.checked ? 'ເປີດຂາຍ' : 'ປິດການຂາຍ';
+      lbl.className = e.target.checked
+        ? 'text-xs font-extrabold text-emerald-500'
+        : 'text-xs font-extrabold text-rose-500';
+    });
+
+    window.runQuickCalculator = function() {
+      const costTHB = Math.max(0, Number(document.getElementById('quickCalcCostTHB').value) || 0);
+      const rate = Math.max(1, Number(document.getElementById('quickCalcRate').value) || 680);
+      const feePct = Math.max(0, Number(document.getElementById('quickCalcFee').value) || 0);
+      const profitPct = Math.max(0, Number(document.getElementById('quickCalcProfit').value) || 0);
+
+      // Formula: Total Cost = Cost THB * ExchangeRate * (1 + Fee/100)
+      const totalCostLAK = costTHB * rate * (1 + feePct / 100);
+      // Target Price = Total Cost * (1 + Profit/100)
+      const targetPriceLAK = totalCostLAK * (1 + profitPct / 100);
+      const rounded500LAK = Math.ceil(targetPriceLAK / 500) * 500;
+
+      document.getElementById('quickCalcTotalCostLAK').textContent = formatLAK(Math.round(totalCostLAK));
+      document.getElementById('quickCalcTargetLAK').textContent = formatLAK(Math.round(targetPriceLAK));
+      document.getElementById('quickCalcRoundedLAK').textContent = formatLAK(rounded500LAK);
+    };
+
+    function renderAdminProductsList() {
+      if (!canManageProducts()) return;
+      const container = document.getElementById('adminProductsList');
+      const seedBtn = document.getElementById('seedInitialProductsBtn');
+
+      if (!hasFirestoreProductsDocs && isOwnerRole()) {
+        seedBtn.classList.remove('hidden');
+      } else {
+        seedBtn.classList.add('hidden');
+      }
+
+      container.innerHTML = '';
+      productsList.forEach(item => {
+        const rate = storeSettings.exchangeRateTHBtoLAK || 680;
+        const feePct = storeSettings.feePercent ?? 1;
+        const totalCostLAK = Math.round(Number(item.costTHB || 0) * rate * (1 + feePct / 100));
+        const netProfitLAK = Number(item.sellingPriceLAK || 0) - totalCostLAK;
+
+        const card = document.createElement('div');
+        card.className = `pixel-card p-5 space-y-4 ${item.isActive ? '' : 'border-rose-500/30 opacity-85'}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-lg">${Number(item.coinAmount).toLocaleString('en-US')} TikTok Coins</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-[var(--text-secondary)]">${escapeHTML(item.productId)}</span>
+              </div>
+              ${item.description ? `<p class="text-xs text-[var(--text-secondary)] mt-1">${escapeHTML(item.description)}</p>` : ''}
+            </div>
+
+            <button type="button" onclick="toggleProductActiveStatus('${escapeHTML(item.productId)}', ${!item.isActive})" class="btn-press px-3 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 shrink-0 ${
+              item.isActive
+                ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+                : 'bg-rose-500/15 text-rose-500 border border-rose-500/30'
+            }">
+              <span class="w-2 h-2 rounded-full ${item.isActive ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+              <span>${item.isActive ? 'ເປີດຂາຍ (Active)' : 'ປິດການຂາຍ (Hidden)'}</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-xs bg-black/[0.02] dark:bg-white/[0.03] p-3 rounded-2xl">
+            <div>
+              <p class="text-[var(--text-secondary)]">ຕົ້ນທຶນ THB</p>
+              <p class="font-display font-bold text-sm mt-0.5">${Number(item.costTHB || 0).toLocaleString('en-US')} ฿</p>
+            </div>
+            <div>
+              <p class="text-[var(--text-secondary)]">ລາຄາຂາຍ LAK</p>
+              <p class="font-display font-extrabold text-sm text-pinkaccent-500 mt-0.5">${formatLAK(item.sellingPriceLAK)}</p>
+            </div>
+            <div>
+              <p class="text-[var(--text-secondary)]">ກຳໄລໂດຍປະມານ</p>
+              <p class="font-display font-bold text-sm ${netProfitLAK >= 0 ? 'text-emerald-500' : 'text-rose-500'} mt-0.5">${formatLAK(netProfitLAK)}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="button" onclick="toggleProductActiveStatus('${escapeHTML(item.productId)}', ${!item.isActive})" class="btn-press px-3.5 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-bold">
+              ${item.isActive ? 'ປິດການຂາຍ' : 'ເປີດການຂາຍ'}
+            </button>
+            <button type="button" onclick="openProductEditorModal('${escapeHTML(item.productId)}')" class="btn-press px-4 py-2 rounded-xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs font-bold">
+              ແກ້ໄຂສິນຄ້າ &amp; ລາຄາ
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.seedInitialProductsToFirestore = async function() {
+      if (!canManageProducts() || !isFirebaseReady) return;
+      try {
+        for (const item of INITIAL_PRODUCTS) {
+          await setDoc(doc(db, 'products', item.productId), {
+            ...item,
+            updatedBy: currentUser.email,
+            updatedAt: serverTimestamp(),
+            createdAt: serverTimestamp()
+          }, { merge: true });
+        }
+        showToast('ນຳເຂົ້າແພັກເກັດເລີ່ມຕົ້ນ 8 ລາຍການລົງ Firestore ສຳເລັດແລ້ວ', 'success');
+      } catch (err) {
+        showToast('ນຳເຂົ້າສິນຄ້າບໍ່ສຳເລັດ: ' + err.message, 'error');
+      }
+    };
+
+    window.toggleProductActiveStatus = async function(productId, nextActiveState) {
+      if (!canManageProducts() || !isFirebaseReady) {
+        showToast('ທ່ານບໍ່ມີສິດແກ້ໄຂສະຖານະສິນຄ້າ', 'error');
+        return;
+      }
+      const existingItem = productsList.find(p => p.productId === productId);
+      if (!existingItem) return;
+
+      try {
+        await setDoc(doc(db, 'products', productId), {
+          productId: existingItem.productId,
+          coinAmount: Number(existingItem.coinAmount),
+          costTHB: Number(existingItem.costTHB || 0),
+          sellingPriceLAK: Number(existingItem.sellingPriceLAK),
+          description: existingItem.description || '',
+          isActive: Boolean(nextActiveState),
+          updatedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        showToast(
+          nextActiveState
+            ? `ເປີດການຂາຍແພັກເກັດ ${existingItem.coinAmount} Coins ແລ້ວ`
+            : `ປິດການຂາຍແພັກເກັດ ${existingItem.coinAmount} Coins ແລະ ເຊື່ອງຈາກໜ້າຮ້ານແລ້ວ`,
+          'success'
+        );
+      } catch (err) {
+        showToast('ອັບເດດສະຖານະບໍ່ສຳເລັດ: ' + err.message, 'error');
+      }
+    };
+
+    // Product Editor Modal Logic
+    let modalLatestTargetLAK = 0;
+
+    window.openProductEditorModal = function(productId = null) {
+      if (!canManageProducts()) {
+        showToast('ທ່ານບໍ່ມີສິດຈັດການສິນຄ້າ', 'error');
+        return;
+      }
+
+      const rate = storeSettings.exchangeRateTHBtoLAK || 680;
+      const feePct = storeSettings.feePercent ?? 1;
+      const profitPct = storeSettings.profitPercent ?? 10;
+      document.getElementById('modalFormulaHint').textContent = `× ${rate} × ${(1 + feePct / 100).toFixed(2)} × ${(1 + profitPct / 100).toFixed(2)}`;
+
+      const idInput = document.getElementById('editProductId');
+      if (productId) {
+        const item = productsList.find(p => p.productId === productId);
+        if (!item) return;
+        document.getElementById('editProductMode').value = 'edit';
+        document.getElementById('productEditorTitle').textContent = `ແກ້ໄຂແພັກເກັດ ${item.coinAmount} Coins`;
+        idInput.value = item.productId;
+        idInput.readOnly = true;
+        idInput.classList.add('opacity-60', 'cursor-not-allowed');
+        document.getElementById('editCoinAmount').value = item.coinAmount;
+        document.getElementById('editCostTHB').value = item.costTHB || 0;
+        document.getElementById('editSellingPriceLAK').value = item.sellingPriceLAK;
+        document.getElementById('editProductDescription').value = item.description || '';
+        document.getElementById('editProductIsActive').checked = item.isActive !== false;
+      } else {
+        document.getElementById('editProductMode').value = 'create';
+        document.getElementById('productEditorTitle').textContent = 'ເພີ່ມແພັກເກັດຫຼຽນໃໝ່';
+        idInput.value = '';
+        idInput.readOnly = false;
+        idInput.classList.remove('opacity-60', 'cursor-not-allowed');
+        document.getElementById('editCoinAmount').value = '';
+        document.getElementById('editCostTHB').value = '';
+        document.getElementById('editSellingPriceLAK').value = '';
+        document.getElementById('editProductDescription').value = '';
+        document.getElementById('editProductIsActive').checked = true;
+      }
+
+      const activeCheckbox = document.getElementById('editProductIsActive');
+      const activeLbl = document.getElementById('editProductIsActiveLabel');
+      activeLbl.textContent = activeCheckbox.checked ? 'ເປີດຂາຍ' : 'ປິດການຂາຍ';
+      activeLbl.className = activeCheckbox.checked
+        ? 'text-xs font-extrabold text-emerald-500'
+        : 'text-xs font-extrabold text-rose-500';
+
+      recalcModalProductPricing(false);
+
+      const modal = document.getElementById('productEditorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeProductEditorModal = function() {
+      const modal = document.getElementById('productEditorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.autoSuggestProductId = function() {
+      if (document.getElementById('editProductMode').value !== 'create') return;
+      const coins = Number(document.getElementById('editCoinAmount').value) || 0;
+      if (coins > 0) {
+        document.getElementById('editProductId').value = `coin_${coins}`;
+      }
+    };
+
+    window.recalcModalProductPricing = function(autoFillSelling = true) {
+      const costTHB = Math.max(0, Number(document.getElementById('editCostTHB').value) || 0);
+      const rate = storeSettings.exchangeRateTHBtoLAK || 680;
+      const feePct = storeSettings.feePercent ?? 1;
+      const profitPct = storeSettings.profitPercent ?? 10;
+
+      const totalCostLAK = costTHB * rate * (1 + feePct / 100);
+      const targetPriceLAK = totalCostLAK * (1 + profitPct / 100);
+      modalLatestTargetLAK = targetPriceLAK;
+
+      document.getElementById('modalTotalCostLAK').textContent = formatLAK(Math.round(totalCostLAK));
+      document.getElementById('modalTargetPriceLAK').textContent = formatLAK(Math.round(targetPriceLAK));
+
+      if (autoFillSelling && costTHB > 0) {
+        document.getElementById('editSellingPriceLAK').value = Math.ceil(targetPriceLAK / 500) * 500;
+      }
+      updateModalProfitPreview();
+    };
+
+    window.applyModalPricePreset = function(mode) {
+      if (modalLatestTargetLAK <= 0) {
+        showToast('ກະລຸນາປ້ອນຕົ້ນທຶນ THB ກ່ອນ', 'warning');
+        return;
+      }
+      let finalVal = Math.round(modalLatestTargetLAK);
+      if (mode === 'round500') finalVal = Math.ceil(modalLatestTargetLAK / 500) * 500;
+      if (mode === 'round1000') finalVal = Math.ceil(modalLatestTargetLAK / 1000) * 1000;
+      document.getElementById('editSellingPriceLAK').value = finalVal;
+      updateModalProfitPreview();
+    };
+
+    window.updateModalProfitPreview = function() {
+      const costTHB = Math.max(0, Number(document.getElementById('editCostTHB').value) || 0);
+      const rate = storeSettings.exchangeRateTHBtoLAK || 680;
+      const feePct = storeSettings.feePercent ?? 1;
+      const totalCostLAK = Math.round(costTHB * rate * (1 + feePct / 100));
+      const sellingLAK = Number(document.getElementById('editSellingPriceLAK').value) || 0;
+      const netProfit = sellingLAK - totalCostLAK;
+
+      const profitEl = document.getElementById('modalNetProfitLAK');
+      profitEl.textContent = formatLAK(netProfit);
+      profitEl.className = `font-display ${netProfit >= 0 ? 'text-emerald-500' : 'text-rose-500'}`;
+    };
+
+    window.saveProductFromModal = async function(e) {
+      e.preventDefault();
+      if (!canManageProducts() || !isFirebaseReady) {
+        showToast('ທ່ານບໍ່ມີສິດບັນທຶກຂໍ້ມູນສິນຄ້າ', 'error');
+        return;
+      }
+
+      const mode = document.getElementById('editProductMode').value;
+      const rawId = document.getElementById('editProductId').value.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+      const coinAmount = Number(document.getElementById('editCoinAmount').value);
+      const costTHB = Math.max(0, Number(document.getElementById('editCostTHB').value) || 0);
+      const sellingPriceLAK = Math.round(Number(document.getElementById('editSellingPriceLAK').value));
+      const description = document.getElementById('editProductDescription').value.trim();
+      const isActive = document.getElementById('editProductIsActive').checked;
+
+      if (!rawId || coinAmount <= 0 || sellingPriceLAK <= 0) {
+        showToast('ກະລຸນາປ້ອນລະຫັດສິນຄ້າ, ຈຳນວນຫຼຽນ ແລະ ລາຄາຂາຍ LAK ໃຫ້ຖືກຕ້ອງ', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('saveProductBtn');
+      btn.disabled = true;
+      btn.textContent = 'ກຳລັງບັນທຶກ...';
+
+      try {
+        const docRef = doc(db, 'products', rawId);
+        if (mode === 'create') {
+          const existsSnap = await getDoc(docRef);
+          if (existsSnap.exists()) {
+            throw new Error(`ລະຫັດສິນຄ້າ "${rawId}" ມີຢູ່ໃນລະບົບແລ້ວ`);
+          }
+        }
+
+        const payload = {
+          productId: rawId,
+          coinAmount: coinAmount,
+          costTHB: costTHB,
+          sellingPriceLAK: sellingPriceLAK,
+          description: description,
+          isActive: isActive,
+          updatedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        };
+        if (mode === 'create') {
+          payload.createdAt = serverTimestamp();
+        }
+
+        await setDoc(docRef, payload, { merge: true });
+        closeProductEditorModal();
+        showToast(mode === 'create' ? 'ເພີ່ມແພັກເກັດສິນຄ້າໃໝ່ສຳເລັດແລ້ວ' : 'ອັບເດດຂໍ້ມູນສິນຄ້າ ແລະ ລາຄາສຳເລັດແລ້ວ', 'success');
+      } catch (err) {
+        showToast('ບັນທຶກບໍ່ສຳເລັດ: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ບັນທຶກຂໍ້ມູນສິນຄ້າ';
+      }
+    };
+
+    // Save Store Settings (settings/storeConfig)
+    window.saveStoreSettingsForm = async function(e) {
+      e.preventDefault();
+      if (!isOwnerRole() || !isFirebaseReady) {
+        showToast('ສະເພາະ Owner ເທົ່ານັ້ນທີ່ສາມາດແກ້ໄຂການຕັ້ງຄ່າຮ້ານໄດ້', 'error');
+        return;
+      }
+
+      const isStoreOpen = document.getElementById('settingIsStoreOpen').checked;
+      const storeNotice = document.getElementById('settingStoreNotice').value.trim();
+      const exchangeRateTHBtoLAK = Number(document.getElementById('settingExchangeRate').value);
+      const feePercent = Number(document.getElementById('settingFeePercent').value);
+      const profitPercent = Number(document.getElementById('settingProfitPercent').value);
+      const bankAccountName = document.getElementById('settingBankName').value.trim();
+      const bankAccountNumber = document.getElementById('settingBankNumber').value.trim();
+
+      if (exchangeRateTHBtoLAK <= 0 || feePercent < 0 || profitPercent < 0 || !bankAccountName || !bankAccountNumber) {
+        showToast('ກະລຸນາກວດສອບຂໍ້ມູນການຕັ້ງຄ່າໃຫ້ຄົບຖ້ວນ ແລະ ຖືກຕ້ອງ', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('saveStoreSettingsBtn');
+      btn.disabled = true;
+      btn.textContent = 'ກຳລັງບັນທຶກ...';
+
+      try {
+        await setDoc(doc(db, 'settings', 'storeConfig'), {
+          isStoreOpen,
+          storeNotice,
+          exchangeRateTHBtoLAK,
+          feePercent,
+          profitPercent,
+          bankAccountName,
+          bankAccountNumber,
+          updatedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        showToast('ບັນທຶກການຕັ້ງຄ່າຮ້ານຄ້າລົງ Firestore ສຳເລັດແລ້ວ', 'success');
+      } catch (err) {
+        showToast('ບັນທຶກການຕັ້ງຄ່າບໍ່ສຳເລັດ: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ບັນທຶກການຕັ້ງຄ່າຮ້ານຄ້າ';
+      }
+    };
+
+    // Multi-Admin Role Management (Owner Only)
+    function subscribeStaffRoles() {
+      if (!isOwnerRole() || !isFirebaseReady) return;
+      if (unsubscribeStaffRoles) unsubscribeStaffRoles();
+
+      unsubscribeStaffRoles = onSnapshot(collection(db, 'staff_roles'), (snap) => {
+        staffRolesList = [];
+        snap.forEach(d => staffRolesList.push({ id: d.id, ...d.data() }));
+        renderStaffRolesList();
+      }, (err) => {
+        console.warn('Staff roles listener note:', err.message);
+      });
+    }
+
+    function renderStaffRolesList() {
+      const container = document.getElementById('staffRolesList');
+      if (!container) return;
+
+      if (staffRolesList.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[var(--text-secondary)]">ຍັງບໍ່ມີລາຍຊື່ຜູ້ດູແລເພີ່ມເຕີມໃນລະບົບ</p>`;
+        return;
+      }
+
+      container.innerHTML = staffRolesList.map(staff => {
+        const isPrimary = staff.email === BOOTSTRAP_OWNER_EMAIL;
+        return `
+          <div class="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-xs sm:text-sm">${escapeHTML(staff.displayName || staff.email)}</p>
+              <p class="font-mono text-[11px] text-[var(--text-secondary)]">${escapeHTML(staff.email)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-pinkaccent-500/15 text-pinkaccent-500">
+                ${escapeHTML(getRoleLabelLao(staff.role))}
+              </span>
+              ${!isPrimary ? `
+                <button type="button" onclick="confirmRemoveStaffRole('${escapeHTML(staff.email)}')" class="btn-press px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-xs font-bold">
+                  ລຶບສິດ
+                </button>
+              ` : `<span class="text-[11px] text-[var(--text-secondary)] font-semibold">ເຈົ້າຂອງຮ້ານຫຼັກ</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addOrUpdateStaffRole = async function(e) {
+      e.preventDefault();
+      if (!isOwnerRole() || !isFirebaseReady) {
+        showToast('ສະເພາະ Owner ເທົ່ານັ້ນທີ່ສາມາດກຳນົດສິດຜູ້ດູແລໄດ້', 'error');
+        return;
+      }
+
+      const email = document.getElementById('staffEmailInput').value.trim().toLowerCase();
+      const displayName = document.getElementById('staffNameInput').value.trim();
+      const role = document.getElementById('staffRoleSelect').value;
+
+      if (!email || !['owner', 'admin', 'product_manager'].includes(role)) {
+        showToast('ກະລຸນາປ້ອນອີເມວ ແລະ ເລືອກບົດບາດໃຫ້ຖືກຕ້ອງ', 'warning');
+        return;
+      }
+
+      try {
+        await setDoc(doc(db, 'staff_roles', email), {
+          email,
+          displayName: displayName || email,
+          role,
+          assignedBy: currentUser.email,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        document.getElementById('staffEmailInput').value = '';
+        document.getElementById('staffNameInput').value = '';
+        showToast(`ບັນທຶກສິດ ${getRoleLabelLao(role)} ສຳລັບ ${email} ແລ້ວ`, 'success');
+      } catch (err) {
+        showToast('ບໍ່ສາມາດບັນທຶກສິດຜູ້ດູແລໄດ້: ' + err.message, 'error');
+      }
+    };
+
+    window.confirmRemoveStaffRole = function(email) {
+      if (!isOwnerRole()) return;
+      openConfirmActionModal(
+        'ຢືນຢັນການລຶບສິດຜູ້ດູແລ',
+        `ທ່ານຕ້ອງການຍົກເລີກສິດການເຂົ້າເຖິງລະບົບຫຼັງບ້ານຂອງ ${email} ແທ້ບໍ່?`,
+        async () => {
+          try {
+            await deleteDoc(doc(db, 'staff_roles', email));
+            showToast(`ຍົກເລີກສິດຂອງ ${email} ສຳເລັດແລ້ວ`, 'success');
+          } catch (err) {
+            showToast('ລຶບສິດບໍ່ສຳເລັດ: ' + err.message, 'error');
+          }
+        }
+      );
+    };
+
+    // Admin & Owner Order Verification Management
+    function subscribeAllOrdersForAdmin() {
+      if (!canManageOrders() || !isFirebaseReady) return;
+      if (unsubscribeAdminOrders) unsubscribeAdminOrders();
+
+      unsubscribeAdminOrders = onSnapshot(collection(db, 'orders'), (snap) => {
+        allStoreOrders = [];
+        snap.forEach(d => allStoreOrders.push(d.data()));
+        allStoreOrders.sort((a, b) => {
+          const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+          const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        const pendingCount = allStoreOrders.filter(o => o.orderStatus === 'ລໍຖ້າກວດສອບການຊຳລະເງິນ').length;
+        const badge = document.getElementById('adminPendingBadge');
+        if (pendingCount > 0) {
+          badge.textContent = pendingCount;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        renderAdminOrdersList();
+      }, (err) => {
+        console.warn('Admin orders listener note:', err.message);
+      });
+    }
+
+    window.renderAdminOrdersList = function() {
+      if (!canManageOrders()) return;
+      const container = document.getElementById('adminOrdersListContainer');
+      const filterVal = document.getElementById('adminOrderFilterSelect')?.value || 'ALL';
+
+      const filtered = filterVal === 'ALL'
+        ? allStoreOrders
+        : allStoreOrders.filter(o => o.orderStatus === filterVal);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="pixel-card p-8 text-center">
+            <p class="text-sm font-bold text-[var(--text-secondary)]">ບໍ່ພົບລາຍການຄຳສັ່ງຊື້ໃນໝວດນີ້</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      filtered.forEach(order => {
+        const st = getStatusStyle(order.orderStatus);
+        const dateStr = order.createdAt?.toDate ? order.createdAt.toDate().toLocaleString('lo-LA') : '';
+        const statusOptions = [
+          'ລໍຖ້າຊຳລະເງິນ',
+          'ລໍຖ້າກວດສອບການຊຳລະເງິນ',
+          'ກຳລັງດຳເນີນການ',
+          'ເຕີມສຳເລັດ',
+          'ບໍ່ສຳເລັດ',
+          'ຍົກເລີກຄຳສັ່ງຊື້',
+          'ຄືນເງິນ ຫຼື ລໍຖ້າຄືນເງິນ'
+        ];
+
+        const card = document.createElement('div');
+        card.className = 'pixel-card p-5 space-y-4';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p class="font-display font-extrabold text-base">${escapeHTML(order.orderId)}</p>
+              <p class="text-[11px] text-[var(--text-secondary)]">${escapeHTML(dateStr)} | ລູກຄ້າ: ${escapeHTML(order.customerEmail || '')} (${escapeHTML(order.customerPhone || '')})</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold border ${st.badge}">
+              ${escapeHTML(order.orderStatus)}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-black/[0.02] dark:bg-white/[0.03] p-3.5 rounded-2xl">
+            <div>
+              <p class="text-[var(--text-secondary)]">ແພັກເກັດ</p>
+              <p class="font-display font-bold text-sm mt-0.5">${Number(order.coinAmount).toLocaleString('en-US')} Coins</p>
+            </div>
+            <div>
+              <p class="text-[var(--text-secondary)]">TikTok ປາຍທາງ</p>
+              <p class="font-bold text-sm text-pinkaccent-500 mt-0.5 truncate">${escapeHTML(order.tiktokUsername)}</p>
+            </div>
+            <div>
+              <p class="text-[var(--text-secondary)]">ຍອດຊຳລະ</p>
+              <p class="font-display font-extrabold text-sm mt-0.5">${formatLAK(order.totalPriceLAK)}</p>
+            </div>
+            <div>
+              <p class="text-[var(--text-secondary)]">ຫຼັກຖານສະລິບ</p>
+              ${order.paymentProofUrl
+                ? `<a href="${escapeHTML(order.paymentProofUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-0.5 font-bold text-emerald-500 underline">ເປີດເບິ່ງຮູບສະລິບ</a>`
+                : `<p class="text-amber-500 font-semibold mt-0.5">ຍັງບໍ່ໄດ້ແນບສະລິບ</p>`
+              }
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2 flex-1">
+              <label class="text-xs font-bold shrink-0">ປ່ຽນສະຖານະ:</label>
+              <select id="statusSelect_${escapeHTML(order.orderId)}" class="flex-1 sm:max-w-xs px-3 py-2 rounded-xl bg-[var(--bg-card)] border border-black/10 dark:border-white/15 text-xs font-bold focus:outline-none focus:border-pinkaccent-500">
+                ${statusOptions.map(opt => `<option value="${escapeHTML(opt)}" ${order.orderStatus === opt ? 'selected' : ''}>${escapeHTML(opt)}</option>`).join('')}
+              </select>
+            </div>
+            <button type="button" onclick="adminUpdateOrderStatus('${escapeHTML(order.orderId)}')" class="btn-press px-4 py-2.5 rounded-xl bg-pinkaccent-500 hover:bg-pinkaccent-600 text-white text-xs font-bold shrink-0">
+              ບັນທຶກສະຖານະຄຳສັ່ງຊື້
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    };
+
+    window.adminUpdateOrderStatus = async function(orderId) {
+      if (!canManageOrders() || !isFirebaseReady) {
+        showToast('ທ່ານບໍ່ມີສິດອັບເດດຄຳສັ່ງຊື້', 'error');
+        return;
+      }
+      const selectEl = document.getElementById(`statusSelect_${orderId}`);
+      if (!selectEl) return;
+      const newStatus = selectEl.value;
+      const order = allStoreOrders.find(o => o.orderId === orderId);
+      if (!order) return;
+
+      const nextPaymentStatus = ['ກຳລັງດຳເນີນການ', 'ເຕີມສຳເລັດ'].includes(newStatus)
+        ? 'verified'
+        : (newStatus === 'ຄືນເງິນ ຫຼື ລໍຖ້າຄືນເງິນ' ? 'refunded' : order.paymentStatus);
+
+      const prevHistory = Array.isArray(order.statusHistory) ? order.statusHistory : [];
+      const nowISO = new Date().toISOString();
+
+      try {
+        await updateDoc(doc(db, 'orders', orderId), {
+          orderStatus: newStatus,
+          paymentStatus: nextPaymentStatus,
+          statusHistory: [
+            ...prevHistory,
+            {
+              status: newStatus,
+              actor: `${currentUser.email} (${currentUserRole})`,
+              timestamp: nowISO
+            }
+          ],
+          updatedAt: serverTimestamp()
+        });
+        showToast(`ອັບເດດສະຖານະ ${orderId} ເປັນ "${newStatus}" ສຳເລັດແລ້ວ`, 'success');
+      } catch (err) {
+        showToast('ອັບເດດສະຖານະບໍ່ສຳເລັດ: ' + err.message, 'error');
+      }
+    };
+
+    // Custom Confirmation Dialog Helpers
+    function openConfirmActionModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      pendingConfirmCallback = onConfirm;
+      const modal = document.getElementById('confirmActionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    window.closeConfirmActionModal = function() {
+      const modal = document.getElementById('confirmActionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    };
+
+    document.getElementById('confirmModalExecuteBtn')?.addEventListener('click', async () => {
+      const cb = pendingConfirmCallback;
+      closeConfirmActionModal();
+      if (typeof cb === 'function') await cb();
+    });
+
+    // =========================================================================
+    // 11. FIREBASE CONFIG MODAL & PWA + OFFLINE SERVICE WORKER
+    // =========================================================================
+    window.openConfigModal = function() {
+      document.getElementById('configModal').classList.remove('hidden');
+      document.getElementById('configModal').classList.add('flex');
+    };
+
+    window.closeConfigModal = function() {
+      document.getElementById('configModal').classList.add('hidden');
+      document.getElementById('configModal').classList.remove('flex');
+    };
+
+    window.saveFirebaseConfigFromModal = function() {
+      const raw = document.getElementById('firebaseConfigInput').value.trim();
+      try {
+        const cleaned = raw
+          .replace(/^const\s+firebaseConfig\s*=\s*/i, '')
+          .replace(/;$/, '')
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"');
+        const parsed = JSON.parse(cleaned);
+        if (!parsed.apiKey || !parsed.projectId) {
+          throw new Error('ຂາດ apiKey ຫຼື projectId');
+        }
+        localStorage.setItem('lcs_firebase_config_my_money_6e7b9', JSON.stringify(parsed));
+        showToast('ບັນທຶກການຕັ້ງຄ່າສຳເລັດ ກຳລັງໂຫຼດໜ້າເວັບໃໝ່...', 'success');
+        setTimeout(() => location.reload(), 800);
+      } catch (e) {
+        showToast('ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ: ' + e.message, 'error');
+      }
+    };
+
+    // Dynamic PWA Manifest Setup
+    function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FF2D78"/><circle cx="256" cy="256" r="150" fill="none" stroke="#FFFFFF" stroke-width="32"/><path d="M296 212a42 42 0 0 0-80 0c0 42 80 34 80 76a42 42 0 0 1-80 0" fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round"/></svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+
+      const manifest = {
+        name: 'LAO COIN STORE',
+        short_name: 'LAO COIN',
+        description: 'ເວັບໄຊຈຳໜ່າຍ TikTok Coins ອອນລາຍ ສຳລັບລູກຄ້າໃນປະເທດລາວ (LAK)',
+        start_url: location.href,
+        display: 'standalone',
+        background_color: '#0B0B0F',
+        theme_color: '#FF2D78',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('pwaManifestLink').href = URL.createObjectURL(blob);
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        const swCode = `
+          const CACHE_NAME = 'lao-coin-store-v2';
+          self.addEventListener('install', (e) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(clients.claim());
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            const url = new URL(e.request.url);
+            if (url.origin === location.origin || url.hostname.includes('fonts.googleapis.com') || url.hostname.includes('cdn.tailwindcss.com')) {
+              e.respondWith(
+                caches.open(CACHE_NAME).then((cache) =>
+                  fetch(e.request)
+                    .then((res) => {
+                      cache.put(e.request, res.clone());
+                      return res;
+                    })
+                    .catch(() => cache.match(e.request))
+                )
+              );
+            }
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPwaBtn').classList.remove('hidden');
+    });
+
+    window.triggerInstallPWA = async function() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('ຕິດຕັ້ງແອັບ LAO COIN STORE ສຳເລັດແລ້ວ', 'success');
+        }
+        deferredPrompt = null;
+      } else {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+          document.getElementById('iosInstallModal').classList.remove('hidden');
+          document.getElementById('iosInstallModal').classList.add('flex');
+        } else {
+          showToast('ກົດທີ່ເມນູຂອງ Browser ແລ້ວເລືອກ "ຕິດຕັ້ງແອັບ" (Install App)', 'info');
+        }
+      }
+    };
+
+    // Initialize Application
+    initTheme();
+    updateOnlineStatus();
+    setupPWA();
+    subscribeStoreData();
+  </script>
+</body>
+</html>
